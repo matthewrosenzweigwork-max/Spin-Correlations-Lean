@@ -40,6 +40,9 @@ operator norm. Expectations of quantities whose measurability is part of the cla
 
 @[expose] public section
 
+-- As in `lakefile.toml`; it is repeated here because the Palomar registry compiles this file without that file.
+set_option backward.proofsInPublic true
+
 namespace SpinCorrelations
 
 open MeasureTheory Matrix

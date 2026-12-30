@@ -62,7 +62,8 @@ jobs:
 
       # Exactly the theorems named in the configurations are open, and only in the Challenges. Besides,
       # only harmless linter messages are accepted: unused variables (hypotheses that a proof does not
-      # need), Mathlib names that have a new name, and simplifier calls that could be shorter.
+      # need), deprecated names and tactics of Mathlib, simplifier calls that could be shorter, and
+      # a definition of class type that is not reducible for the search of instances.
       - name: Check the warnings
         run: |
           python3 - "$RUNNER_TEMP/build.log" <<'PY'
@@ -70,7 +71,7 @@ jobs:
           own = re.compile(r"^(?:warning|error): (?:\./)*(?:SpinCorrelations|SpinCorrelationsComparator)[/.]")
           hole = re.compile(r"^warning: (?:\./)*SpinCorrelationsComparator/\w+/Challenge\.lean:\d+:\d+: declaration uses .sorry.")
           note = re.compile(r"^warning: [^ ]+ (?:Variable name .* is not explicitly referenced\.|automatically included section variable\(s\) unused in theorem)")
-          style = re.compile(r"^warning: [^ ]+ (?:`[^`]+` has been deprecated: |`simp` already closes the goal|This simp argument is unused:)")
+          style = re.compile(r"^warning: [^ ]+ (?:`[^`]+` has been deprecated[:.] |Definition `[^`]+` of class type is semireducible|`simp` already closes the goal|This simp argument is unused:)")
           lines = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
           expected = sum(len(json.loads(p.read_text())["theorem_names"]) for p in pathlib.Path("SpinCorrelationsComparator").glob("*/comparator.json"))
           found = sum(bool(hole.match(l)) for l in lines)

@@ -7,7 +7,8 @@ They do not replace the build, check-axioms.py and `lake comparator`, which chec
    Definitions.lean and in Frozen only the commands occur that this script understands (what follows
    the proof of a small theorem or instance in Definitions.lean is not looked at; a change there is in the
    library only, and `lake comparator` compares the results).
-2. Every Challenge has at most 1,000 lines and 100 KiB and imports only Mathlib. Every declaration in it
+2. Every Challenge has at most 1,000 lines and 100 KiB and imports only Mathlib. Like lakefile.toml it
+   sets the option `backward.proofsInPublic`, before the first declaration. Every declaration in it
    has a docstring. It repeats definitions and statements of the library word for word, in the same
    order for the definitions, and its unproved theorems are exactly the names in comparator.json.
 3. Every Solution consists of imports only, and imports the modules that contain the theorems.
@@ -41,6 +42,7 @@ KINDS = "theorem|lemma|def|abbrev|structure|instance"
 START = re.compile(rf"^(?=(?:{MODIFIER}(?:{KINDS})|namespace|open|variable|section|end)\b)", re.M)
 # names are [\w.]+ and not \S+: in `namespace Z@[reducible]instance:LT(ℝ):=…` a command follows without a space
 HEADER = re.compile(r"module\s+(?:(?:public )?import (?:all )?[\w.]+\s+)*(?:@\[expose\] )?(?:public )?section|module(?:\s+(?:public )?import (?:all )?[\w.]+)*")
+OPTION = "set_option backward.proofsInPublic true"
 PLAIN = re.compile(r"namespace [\w.]+|end(?: [\w.]+)?|open (?:scoped )?[\w.]+(?: [\w.]+)*")
 # the proof of a theorem in Frozen is one term of Provider; so no command can follow it
 PROOF = re.compile(r":=\s+by exact SpinCorrelations\.Provider\.[\w.']+(?: [\w.']+)*\s*")
@@ -55,6 +57,10 @@ errors = []
 def commands(name, text):
     """every command of a Challenge, Definitions.lean or a file of Frozen is one that declarations() understands"""
     first, *rest = START.split(strip(text))
+    if str(name).endswith("Challenge.lean"):  # the option of lakefile.toml, for a compilation without that file
+        first, found, end = first.rstrip().rpartition("\n" + OPTION)
+        if not found or end:
+            fail(f"{name}: no line `{OPTION}` before the first declaration")
     if not HEADER.fullmatch(first.strip()):
         fail(f"{name}: unexpected text before the first declaration: {' '.join(first.split())[-80:]}")
     space, before = None, ""  # the open namespace; namespaces are not nested, and there is no `section` inside a file
@@ -144,6 +150,7 @@ def main():
     for path in files:
         name, text = path.relative_to(LEAN), path.read_text(encoding="utf-8")
         code = strip(text)
+        challenge = re.fullmatch(rf"{LIB}Comparator/\w+/Challenge\.lean", name.as_posix())
         if b"\r" in path.read_bytes() or "«" in code:  # Lean ends a comment at \n only; `«a--b»` is a name
             fail(f"{name}: carriage return or «")
         if "/-" in code or "-/" in code:
@@ -156,10 +163,11 @@ def main():
         if text.count("\n") > 10000:
             fail(f"{name}: more than 10,000 lines")
         for match in FORBIDDEN.finditer(code):
-            if not (path.name == "Challenge.lean" and match.group() == "sorry"):
+            if not (challenge and match.group() == "sorry"):
                 fail(f"{name}: `{match.group()}`")
         for option in OPTIONS.findall(code):
-            if option not in ("maxHeartbeats", "synthInstance.maxHeartbeats", "maxRecDepth") and not option.startswith("linter."):
+            if option not in ("maxHeartbeats", "synthInstance.maxHeartbeats", "maxRecDepth") and not option.startswith("linter.") and not (
+                    challenge and option == "backward.proofsInPublic"):  # its place and value: commands()
                 fail(f"{name}: option {option}")
         if name.parts[0] == LIB:
             if name.as_posix() == f"{LIB}/Definitions.lean" or name.parts[1:2] == ("Frozen",):

@@ -22,7 +22,7 @@ The declarations and the proofs have the same code. This was changed:
 
 - **Comments.** References to working files were removed, some descriptions were written out, and wrong line numbers were corrected.
 - **Files.** The definitions stand in one file, `Definitions.lean`, instead of one file each. The proofs of three small theorems that occur inside definitions stand there too. Nine theorems on correlations stand in two files.
-- **One option.** The library is built with `backward.proofsInPublic`. Without it Lean moves a proof written with `by` inside a definition or a statement into an auxiliary theorem whose private name contains the name of the file. Such a definition or statement in `Challenge.lean` would then differ from the one in the library, although the text is the same. The option changes only where these proofs are stored. The kernel checks them all the same.
+- **One option.** The library is built with `backward.proofsInPublic`. Without it Lean moves a proof written with `by` inside a definition or a statement into an auxiliary theorem whose private name contains the name of the file. Such a definition or statement in `Challenge.lean` would then differ from the one in the library, although the text is the same. The option is set in `lakefile.toml`, and again in each `Challenge.lean`, because the Palomar registry compiles that file without the settings of the project. It changes only where these proofs are stored. The kernel checks them all the same.
 - **Additions.** [`wordAt`](../lean/SpinCorrelations/Lib/Chain/Glue.lean#L22) and [`wordVAt_eq`](../lean/SpinCorrelations/Lib/Chain/Glue.lean#L28) already belonged to the library. They are now also in a Challenge, so that every definition is compared.
 
 Therefore the library was built and checked again as a whole.
@@ -47,7 +47,9 @@ The following was checked in a fresh clone, on December 30, 2026, with Lean 4.37
 | `LevelSpacing` | 24 | 27 | 72 |
 | `MemoryAndVariants` | 35 | 38 | 82 |
 
-Afterwards this page was completed, and `scripts/check-sources.py` was made stricter; it was run again and passes. The notices that called the licenses proposed were removed from `README.md`, `paper/README.md` and the `formalization.yaml` files. No Lean file, no other script and no build file was changed.
+Afterwards this page was completed, and `scripts/check-sources.py` was made stricter; it was run again and passes. The notices that called the licenses proposed were removed from `README.md`, `paper/README.md` and the `formalization.yaml` files. No Lean file, no other script and no build file was changed. The result is the first public version, commit `68add9a`.
+
+The preflight of the Palomar registry rejected that version, because the registry compiles the Challenges without `lakefile.toml`, and so without the option described above. The option was therefore added to the five `Challenge.lean`, and `check-sources.py` now requires it. The workflow `build.yml` now accepts two more kinds of linter messages. No file of the library was changed, and no statement or definition. The five Challenges were then compiled, exported and compared in the way of the registry: statements, definitions and axioms agree in all five, and Lean's default kernel accepts the proofs. The other checks in the table were not repeated for this change.
 
 ## The files in `SpinCorrelationsComparator`
 
