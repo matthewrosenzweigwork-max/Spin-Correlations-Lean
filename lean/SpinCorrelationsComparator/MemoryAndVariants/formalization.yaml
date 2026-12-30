@@ -15,9 +15,10 @@ project:
     that the magnetization on one side of any cut changes by at most two in norm, so that the charge transfer is
     at most one. It then treats two variants: interactions that do not depend on lambda up to a prescribed
     length, and interactions of unbounded range that decay faster than exp(-R^p) for every p. For the second,
-    small spacings and long-distance correlations have probability and size at least exp(-exp(C (log log s)^2))
-    for every C > 4 and all sufficiently large s, while the upper bounds at lambda = 0 and the memory bounds
-    remain true.
+    levels of a chain of n spins closer than exp(-an), a > 0, occur with probability at least exp(-exp(C (log
+    log n)^2)), and at fixed lambda in (0,1] the expected average correlation at distance r is at least
+    exp(-exp(C (log log r)^2)), for every C > 4 and all sufficiently large n and r. The upper bounds at lambda =
+    0 and the memory bounds remain true.
   authors:
     - "Matthew Rosenzweig"
   responsible_maintainers:

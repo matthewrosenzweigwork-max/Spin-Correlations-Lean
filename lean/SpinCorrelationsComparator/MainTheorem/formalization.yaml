@@ -15,10 +15,12 @@ project:
     exp(-15(1+a+|log gamma|)(log n)^2) for n >= 129, also in the sector of zero magnetization, so limited level
     attraction fails. At lambda = 0 the conclusions of De Roeck, Hannani and Huveneers hold nevertheless: a
     quasi-local diagonalization by a random unitary, and exponential decay of correlations for the maximum over
-    all eigenstates. At lambda > 0 the average correlation of a two-site observable is at least exp(-27(1+|log
-    gamma|)(log r)^2). The configuration contains the joint theorem, the construction of the interactions, the
-    bounds for finer spacings, the failure of limited level attraction at every exponential scale and in the
-    weakened form (I.42) of Borgnia et al., and the diagonalization at lambda = 0 with explicit constants.
+    all eigenstates. At fixed lambda > 0, the correlation of two translates of a fixed two-site observable at
+    distance r, averaged over all eigenstates and the disorder, is at least exp(-27(1+|log gamma|)(log r)^2) for
+    all sufficiently large r, away from the ends of the chain. The configuration contains the joint theorem, the
+    construction of the interactions, the bounds for finer spacings, the failure of limited level attraction at
+    every exponential scale and in the weakened form (I.42) of Borgnia et al., and the diagonalization at lambda
+    = 0 with explicit constants.
   authors:
     - "Matthew Rosenzweig"
   responsible_maintainers:

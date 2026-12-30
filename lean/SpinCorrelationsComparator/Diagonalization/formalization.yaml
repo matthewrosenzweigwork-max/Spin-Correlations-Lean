@@ -9,15 +9,20 @@ project:
     diagonalization at lambda = 0. The paper studies chains of n spins 1/2 in independent uniform random fields,
     with random interactions on all intervals of the chain, of size at most gamma to the power of the length, 0
     < gamma <= 1/8. The paper constructs an explicit family of interactions W(lambda), 0 <= lambda <= 1, affine
-    in lambda. De Roeck, Hannani and Huveneers diagonalize such chains by a random unitary that is quasi-local
-    off a random set of exceptional sites. At lambda = 0 this holds here with explicit constants. At lambda > 0,
-    Proposition 1.2 says that the constant C_n in the locality bound satisfies log ||C_n||_p >= (c|log gamma|/2)
-    E(number of uncovered sites) - O((log n)^(2/alpha)) for every 0 < p <= infinity. If the random set is
-    sparse, every moment of C_n therefore grows exponentially, and the conclusions of De Roeck, Hannani and
-    Huveneers fail with uniform constants. The configuration also contains the case of bounded constants, a
-    remark on conditioning, the degenerate case in which the random set is the whole chain, the version for
-    interactions with faster decay, and, for comparison with the printed text only, Theorem 1.1 in the reading
-    in which the random set may depend on alpha.
+    in lambda. Under the assumption of limited level attraction, which bounds the probability of small distances
+    between energy levels, De Roeck, Hannani and Huveneers diagonalize such chains for small gamma by a random
+    unitary that is quasi-local off a random set of exceptional sites. The interactions W(lambda) violate this
+    assumption. At lambda = 0 such a diagonalization exists nevertheless, with explicit constants. At fixed
+    lambda > 0, Proposition 1.2 says that for every diagonalization of this kind the constant C_n in the
+    locality bound satisfies log ||C_n||_p >= (c|log gamma|/2) E(number of sites outside the random set) -
+    O((log n)^(2/alpha)) for every 0 < p <= infinity; here c > 0 is the constant in the exponents of the
+    locality bound and of the probability bound for the random set, and 0 < alpha < 1 is the power of the length
+    in the latter. If the random set is sparse, every positive moment of C_n therefore grows at least
+    exponentially, and the conclusions of De Roeck, Hannani and Huveneers do not hold with constants uniform in
+    n and gamma. This does not contradict their theorem, whose assumption is not satisfied. The configuration
+    also contains the case of bounded constants, a remark on conditioning, the degenerate case in which the
+    random set is the whole chain, the version for interactions with faster decay, and, for comparison with the
+    printed text only, Theorem 1.1 in the reading in which the random set may depend on alpha.
   authors:
     - "Matthew Rosenzweig"
   responsible_maintainers:
