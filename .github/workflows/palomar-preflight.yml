@@ -1,0 +1,76 @@
+name: Palomar preflight
+
+# Runs the verifier of the Palomar registry (the reusable workflow of PalomarSubmission, mode `full`)
+# on a commit of this repository, once for each comparator configuration. It submits nothing. The
+# reference of the workflow and `pipeline_commit` are the same pinned commit.
+"on":
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full 40-character commit of this repository to verify
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  main-theorem:
+    name: MainTheorem
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: spinmainthm1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/SpinCorrelationsComparator/MainTheorem/comparator.json","project_path":"lean","formalization_metadata_path":"lean/SpinCorrelationsComparator/MainTheorem/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  correlations:
+    name: Correlations
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: spincorrel01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/SpinCorrelationsComparator/Correlations/comparator.json","project_path":"lean","formalization_metadata_path":"lean/SpinCorrelationsComparator/Correlations/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  diagonalization:
+    name: Diagonalization
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: spindiagon01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/SpinCorrelationsComparator/Diagonalization/comparator.json","project_path":"lean","formalization_metadata_path":"lean/SpinCorrelationsComparator/Diagonalization/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  level-spacing:
+    name: LevelSpacing
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: spinlevels01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/SpinCorrelationsComparator/LevelSpacing/comparator.json","project_path":"lean","formalization_metadata_path":"lean/SpinCorrelationsComparator/LevelSpacing/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  memory-and-variants:
+    name: MemoryAndVariants
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: spinmemory01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/SpinCorrelationsComparator/MemoryAndVariants/comparator.json","project_path":"lean","formalization_metadata_path":"lean/SpinCorrelationsComparator/MemoryAndVariants/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

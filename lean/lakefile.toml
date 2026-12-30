@@ -1,0 +1,21 @@
+name = "SpinCorrelations"
+defaultTargets = ["SpinCorrelations"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+# Small proofs inside definitions and statements get no names that depend on the file; needed for lake comparator, see docs/VERIFICATION.md
+backward.proofsInPublic = true
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8" # v4.37.0
+
+[[lean_lib]]
+name = "SpinCorrelations"
+globs = ["SpinCorrelations", "SpinCorrelations.+"]
+
+[[lean_lib]]
+name = "SpinCorrelationsComparator"
+globs = ["SpinCorrelationsComparator.+"]

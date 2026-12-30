@@ -1,0 +1,60 @@
+name: Comparator
+
+# Runs `lake comparator` for the five configurations in lean/SpinCorrelationsComparator, on the build that
+# "Build and verify" saved for the same commit. It starts when that workflow has succeeded on main.
+"on":
+  workflow_run:
+    workflows: ["Build and verify"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comparator-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  comparator:
+    name: ${{ matrix.name }}
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [MainTheorem, Correlations, Diagonalization, LevelSpacing, MemoryAndVariants]
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - uses: ./.github/actions/prepare
+
+      - name: Restore the build of this commit
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            lean/.lake/build
+            lean/.lake/packages/TauCeti/.lake/build
+          key: build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.event.workflow_run.head_sha }}-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+          fail-on-cache-miss: true
+
+      # Ubuntu 24.04 restricts the user namespaces which bubblewrap needs; the runner is disposable.
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Run lake comparator
+        timeout-minutes: 330
+        run: scripts/verify-comparator.sh "${{ matrix.name }}"

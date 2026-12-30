@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, together with the paper."
+title: "Limited level attraction and eigenstate correlations in random spin chains: a Lean 4 formalization"
+abstract: >-
+  A Lean 4 formalization, with Mathlib and Tau Ceti, of M. Rosenzweig, "Limited level attraction and eigenstate
+  correlations in random spin chains": the numbered results, the further claims of the text, and the steps of the
+  proofs. The formal proofs use only the standard axioms.
+type: software
+authors:
+  - family-names: Rosenzweig
+    given-names: Matthew
+    affiliation: "Carnegie Mellon University"
+repository-code: "https://github.com/matthewrosenzweigwork-max/Spin-Correlations-Lean"
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - quantum spin chains
+  - many-body localization
+  - level statistics
+  - random operators
+license: Apache-2.0
+references:
+  - type: article
+    title: "Limited level attraction and eigenstate correlations in random spin chains"
+    authors:
+      - family-names: Rosenzweig
+        given-names: Matthew
+    year: 2026
+    notes: "Hexagon 2612.11597, version 1"

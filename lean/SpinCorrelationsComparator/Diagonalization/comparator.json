@@ -1,0 +1,41 @@
+{
+  "challenge_module": "SpinCorrelationsComparator.Diagonalization.Challenge",
+  "solution_module": "SpinCorrelationsComparator.Diagonalization.Solution",
+  "theorem_names": [
+    "SpinCorrelations.Interval.first_add_len_le",
+    "SpinCorrelations.wordList_length",
+    "SpinCorrelations.eight_le_log",
+    "SpinCorrelations.main_theorem_printed",
+    "SpinCorrelations.summable_mul_rpow_one_sub",
+    "SpinCorrelations.diagonalStructureOn_singleton",
+    "SpinCorrelations.DiagonalStructureOn.diagonalStructure",
+    "SpinCorrelations.CoverCondition.iIndepSet_of_disjoint",
+    "SpinCorrelations.mainW_quasilocal_diagonalization_sharp",
+    "SpinCorrelations.mainW_dhhConclusions",
+    "SpinCorrelations.prob_mem_coveredSites_badEvent",
+    "SpinCorrelations.integrable_uncovered",
+    "SpinCorrelations.ofReal_exp_le_iff_le_log",
+    "SpinCorrelations.mainW_obstruction",
+    "SpinCorrelations.exists_obstruction_data",
+    "SpinCorrelations.prob_covered_le",
+    "SpinCorrelations.tendsto_coverSeries",
+    "SpinCorrelations.mean_uncovered_ge",
+    "SpinCorrelations.mainW_moments_grow",
+    "SpinCorrelations.mainW_no_uniform_locality",
+    "SpinCorrelations.mainW_not_dhh",
+    "SpinCorrelations.mainW_not_dhhConclusions",
+    "SpinCorrelations.sureCover",
+    "SpinCorrelations.sureCover_locality",
+    "SpinCorrelations.norm_conjugated_hamiltonian_le",
+    "SpinCorrelations.obstructionDist_add_le",
+    "SpinCorrelations.mainW_bounded_constant",
+    "SpinCorrelations.conditioning_remark",
+    "SpinCorrelations.fastW_obstruction",
+    "SpinCorrelations.fastW_obstruction_error"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

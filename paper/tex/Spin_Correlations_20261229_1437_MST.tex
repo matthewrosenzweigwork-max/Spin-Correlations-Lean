@@ -1,0 +1,1936 @@
+\documentclass[11pt,letterpaper,leqno]{amsart}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=magenta,linkcolor=blue,citecolor=magenta,
+  bookmarksnumbered,
+  pdftitle={Limited level attraction and eigenstate correlations in random spin chains},
+  pdfauthor={Matthew Rosenzweig}]{hyperref}
+
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\e}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\title[Limited level attraction and eigenstate correlations]{Limited level attraction and eigenstate correlations\\ in random spin chains}
+\author[M. Rosenzweig]{Matthew Rosenzweig}
+\thanks{I am an ``author'' in the armchair sense. I directed the work,
+and OpenAI's Astra-6.3 wrote the paper.}
+\thanks{M.R. was supported by NSF grants DMS-2441170, DMS-2345533, and
+DMS-2342349. This work was supported in part by a grant of access to
+OpenAI models through the ChatGPT for Academic Researchers program.}
+\address{Matthew Rosenzweig, Carnegie Mellon University,\newline
+Department of Mathematical Sciences, Pittsburgh, PA}
+\email{mrosenz2@andrew.cmu.edu}
+\urladdr{\url{https://matthewrosenzweigwork-max.github.io/}}
+\date{December 28, 2026}
+
+\begin{document}
+\begin{abstract}
+How rapidly do correlations decay in the eigenstates of a strongly
+disordered quantum spin chain? For a class of chains with weak,
+exponentially decaying interactions, De Roeck, Hannani, and Huveneers
+proved a stretched exponential bound under Imbrie's assumption of
+limited level attraction, which controls the probability of anomalously
+small spacings between energy levels.
+
+We construct two examples in this class with independent random fields
+and interactions of unbounded range. In both, the spectrum is almost
+surely simple, yet limited level attraction fails at every exponential
+scale, even in the sector of zero magnetization. In the first example, the
+Hamiltonian admits a
+quasi-local diagonalization. Moreover, absolute connected correlations,
+maximized over all eigenstates and averaged over the
+disorder, decay exponentially in the length of an interval separating
+the observables. In the second, an arbitrarily small perturbation of
+the first, every stretched exponential bound fails for translates of
+a fixed two-site observable, even upon replacing the maximum by the
+average over all eigenstates of zero magnetization.
+
+We also give a quantitative obstruction to quasi-local diagonalization
+of the perturbed Hamiltonian in the sense of De Roeck, Hannani, and
+Huveneers. In both examples, local spin memory persists for all time, and the net
+magnetization transferred across any cut is uniformly bounded.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+One of the questions motivating the study of many-body localization
+is whether a disordered quantum system can retain some memory of its
+initial state for arbitrarily long times. Consider, for instance, a chain of
+spin-$1/2$ particles in a magnetic field in the
+$z$-direction. Suppose its values at the sites are independent and uniformly
+distributed on $[0,1]$. In the absence of interactions, the
+$z$-component of each spin is conserved. Moreover, almost surely every
+eigenstate is a product state, so that the connected correlation of
+any two observables with disjoint supports vanishes.
+
+We are interested in what becomes of this last property upon turning
+on a weak interaction. How rapidly does the largest absolute connected
+correlation over all eigenstates decay, on average over the disorder,
+as the length of an interval separating the two supports increases?
+We seek an estimate uniform in the length of the chain.
+
+To see why the spacings between energy levels might enter this question,
+consider two configurations of the noninteracting spins which differ at
+two distant sites. In either the normalized sum or the normalized
+difference of the two product states, the $z$-components of the spins
+at these sites take the values $\pm1$ with equal probability, whereas
+their product is constant. Their absolute connected correlation is
+therefore one. Replacing these two eigenvectors by their normalized sum and
+difference, keeping the eigenvalues fixed, changes the Hamiltonian
+in operator norm by at most the absolute difference of the two energies
+(cf.~\cite[Section~V.C]{BFG}). Here the perturbation is chosen after
+the fields are known. In the problem below, the matrices defining
+the interaction are fixed in advance.
+
+Small spacings are inevitable. Already for $n$ noninteracting spins
+there are $2^n$ eigenvalues in $[-n,n]$, so that the minimum spacing
+is at most $2n/(2^n-1)$. How likely is it that two levels
+lie within $e^{-an}$ of one another for a fixed, sufficiently large $a$?
+
+In his work on many-body localization for a random Ising chain,
+Imbrie \cite[(1.3)]{I} introduced the assumption of \emph{limited level
+attraction} (LLA) on the minimum spacing of the \emph{interacting}
+Hamiltonian. More recently, De Roeck, Hannani, and Huveneers
+\cite{DHH} used this hypothesis to prove a stretched exponential
+bound on eigenstate correlations for a class of spin chains with
+weak, exponentially decaying interactions.
+
+We recall the Hamiltonian in \cite[(1.2)]{DHH},
+\begin{equation}\label{eq:H}
+ H_n=\sum_{x=1}^n h_x Z_x+
+ \sum_{I\subseteq[1,n]}\gamma^{|I|}\xi_I W_I,
+\end{equation}
+on $\cH_n\defeq(\C^2)^{\otimes n}$, describing a chain of $n$ spins with free
+boundary conditions. The second sum is over nonempty intervals of
+$[1,n]\defeq\{1,\ldots,n\}$.
+$Z_x$ denotes the Pauli matrix $Z=\diag(1,-1)$ acting on the $x$-th
+factor, and $W_I$ is a deterministic self-adjoint operator supported
+in $I$, with $\|W_I\|\le1$. The $h_x$ and $\xi_I$, including the $\xi_{\{x\}}$,
+are mutually independent and uniformly distributed on $[0,1]$. The parameter
+$\gamma>0$ is small.
+
+Denote by $g_n\defeq\gap(H_n)$ the minimum distance between any two
+eigenvalues, counted with multiplicity. The assumption of limited level
+attraction is that there exist $C_0<\infty$ and $\nu>0$, independent of
+$n$, such that
+\begin{equation}\label{eq:LLA}
+ \PP(g_n<\e)\le C_0^n\e^\nu
+ \qquad(n\ge 1,\ \e>0)
+\end{equation}
+and similarly for the restriction of \eqref{eq:H} to any subinterval.
+For translation-covariant interactions, as will be the case throughout
+this note, the law of the spectrum of the restriction depends only on
+the length of the subinterval.
+
+Under \eqref{eq:LLA}, for $\gamma$ sufficiently small depending on
+$C_0,\nu$, De Roeck, Hannani, and Huveneers \cite[Theorem~1]{DHH}
+construct a quasi-local unitary diagonalizing \eqref{eq:H}. In measuring
+how far a local observable spreads under conjugation, they count only
+sites outside a random collection of exceptional intervals. In
+particular, the absolute connected correlation of two observables of
+norm one, maximized over \emph{all} eigenstates and then averaged over
+the disorder, decays stretched exponentially in the length of an
+interval separating their supports \cite[Corollary~2]{DHH}.
+
+To see why one might expect \eqref{eq:LLA}, suppose first that the
+$W_I$ are diagonal in the joint eigenbasis of the $Z_x$, hereafter
+called the spin basis. Given two distinct spin configurations, fix a
+site $x$ at which they differ. Conditionally on all the disorder
+except $h_x$, the difference of their energies is an affine function
+of $h_x$ of slope $\pm2$. The probability that its absolute value
+is less than $\e$ is therefore at most $\e$. Summing over pairs gives
+\eqref{eq:LLA} with $C_0=4$ and $\nu=1$. For general $W_I$, even
+though the spectrum is almost surely simple (see Section~\ref{ssec:one}),
+one loses this elementary transversality property.
+
+The minimum spacing over the entire spectrum in \eqref{eq:LLA} should
+be distinguished from local spectral statistics. For the Quantum Sun
+model with sufficiently rapidly decaying couplings and a suitable bath
+Hamiltonian, De Roeck and Hannani \cite[Theorem~2 and p.~13]{DH} prove
+convergence to Poisson statistics near zero. As they point out, their
+argument gives no bound on the minimum spacing. For such a bound in a
+block Anderson model with the tensor product of spin spaces replaced
+by a direct sum, see Imbrie and Mavi \cite[Theorem~1.3]{IM}.
+
+Does \eqref{eq:LLA} follow from the assumptions on the disorder and
+the interaction? We show that it can fail even for a single interaction
+fixed independently of $n$ and $\gamma$.
+
+If \eqref{eq:LLA} fails, what becomes of the correlations? We give
+an example for which the correlations decay exponentially and the
+quasi-local diagonalization of \cite[Theorem~1]{DHH} still holds.
+Yet an arbitrarily small perturbation suffices to violate every
+stretched exponential bound, even for translates of a fixed two-site
+observable. In both cases, local spin memory persists for all time.
+
+Both examples have interactions of unbounded range. In a companion
+paper~\cite{Ros}, currently in preparation, we construct a translation-covariant
+interaction of fixed finite range for which both \eqref{eq:LLA} and
+the stretched exponential bound on eigenstate correlations fail.
+We do not address \eqref{eq:LLA} for the original model of Imbrie
+\cite{I}.
+
+\subsection{Statement of the main results}\label{ssec:results}
+
+Given a unit vector $\psi\in\cH_n$ and operators $A,B$ on $\cH_n$, we
+write $\Cov_\psi(A,B)\defeq\ip{\psi}{AB\psi}
+-\ip{\psi}{A\psi}\ip{\psi}{B\psi}$. We denote by $\mathcal E_n$
+an orthonormal eigenbasis of $H_n$. The two observables in our lower bound
+are translates of the same operator $J$ on $\C^2\otimes\C^2$ given by
+\begin{equation}\label{eq:J}
+ J\ket{+,-}=\ii\ket{-,+},\quad J\ket{-,+}=-\ii\ket{+,-},\quad
+ J\ket{+,+}=J\ket{-,-}=0.
+\end{equation}
+Here $\ket{+},\ket{-}$ denote the eigenvectors of $Z$ with eigenvalues
+$1,-1$, respectively. We denote by $J_x$ the translate of $J$ to
+$[x,x+1]$. Note that $J$ is self-adjoint, has norm one, and preserves
+the sum of the two spins. For $n$ even, we call the kernel of $\sum_{x=1}^n
+Z_x$ the neutral sector. Throughout, $\log$ is the natural logarithm.
+
+\begin{theorem}\label{th:main}
+There exists a family of interactions $(W_I(\lambda))_I$, affine in
+$\lambda\in[0,1]$ and independent of $n$ and $\gamma$, with the
+following properties. The $W_I(\lambda)$ are translates of real
+symmetric contractions preserving the total magnetization
+$\sum_{x=1}^n Z_x$. For intervals of length one and two they are
+given by $Z$ and $Z\otimes Z$, respectively. For $0<\gamma\le1/8$,
+the following assertions hold.
+\begin{enumerate}
+\item For each fixed $\lambda\in[0,1]$, the spectrum of $H_n$ is
+almost surely simple. For every $a>0$ and $n\ge129$,
+\begin{equation}\label{eq:exp}
+ \PP(g_n<e^{-an})\ge \exp\big[-C(1+a+|\log\gamma|)(\log n)^2\big].
+\end{equation}
+\item For $\lambda=0$, all three conclusions of \cite[Theorem~1]{DHH} hold with
+$c=1/6$, any $\alpha\in(0,1)$ and a numerical $C$, uniformly in $n\ge1$ and
+$0<\gamma\le1/8$. Moreover, if $A$ and $B$ are contractions supported on
+opposite sides of an interval of $d\ge1$ sites, then
+\begin{equation}\label{eq:upper}
+ \EE\max_{\psi\in\mathcal E_n}|\Cov_\psi(A,B)|\le C\gamma^{cd}.
+\end{equation}
+\item Let $r\ge256$ be an integer, $2^{14-3r}\le\lambda\le1$ and
+$k=4\lfloor\log_2 r\rfloor+10$. Whenever $[x-9,x+r+k-10]\subseteq[1,n]$,
+\begin{equation}\label{eq:corr}
+ \EE\frac{1}{|\mathcal E_n|}\sum_{\psi\in\mathcal E_n}
+ |\Cov_\psi(J_x,J_{x+r})|
+ \ge \exp\big[-C(1+|\log\gamma|)(\log r)^2\big].
+\end{equation}
+\end{enumerate}
+One may take $C=15$ in \eqref{eq:exp}, $C=1$ and $c=1/6$ in
+\eqref{eq:upper}, and $C=27$ in \eqref{eq:corr}. For $n$ even,
+the same estimates on the spacings and correlations hold upon
+restriction to the subspace of zero magnetization.
+\end{theorem}
+
+We point out a few consequences of Theorem~\ref{th:main}. If \eqref{eq:LLA}
+were true, then taking $\e=e^{-an}$ with $a\nu>\log C_0$ would give
+an upper bound exponentially small in $n$, contradicting
+\eqref{eq:exp}. It is worth emphasizing that the failure occurs
+already at the exponential scales relevant to the localization
+argument (cf.~\cite[(5.1)]{I} and \cite[(11.6)--(11.7)]{DHH}). Moreover, the two levels
+responsible for the small spacing can be taken in the same
+magnetization sector.
+
+For $\lambda=0$, the exponential decay in \eqref{eq:upper} relies on
+the hypothesis that an interval separates the supports, as we explain
+in Section~\ref{rmk:interleaved}.
+
+For \emph{every} fixed $\lambda>0$,
+\eqref{eq:corr} holds at all distances
+$r\ge\max\{256,(\log_2(1/\lambda)+14)/3\}$, provided
+$[x-9,x+r+k-10]\subseteq[1,n]$. Since
+$\exp(-C(\log r)^2)$ decays more slowly than
+$\exp(-c r^\alpha)$ for any $c,\alpha>0$, the bound of
+\cite[Corollary~2, (1.12)]{DHH} fails even with the maximum over
+eigenstates replaced by the average. The perturbation is small
+in an exponentially weighted norm. Indeed, setting
+$\Delta\Phi_I\defeq\gamma^{|I|}\xi_I(W_I(\lambda)-W_I(0))$, we have,
+for $0<b<|\log\gamma|$,
+\begin{equation}\label{eq:small}
+ \sup_x\sum_{I\ni x}e^{b|I|}\|\Delta\Phi_I\|
+ \le \lambda\sum_{\ell\ge298}\ell(e^b\gamma)^\ell.
+\end{equation}
+The contribution we exhibit in \eqref{eq:corr} comes from a rare
+event and, on this event, from a fraction of order $r^{-8}$ of the
+eigenstates. The lower bound is compatible with decay faster than
+any inverse power of $r$ and gives no information on a typical
+eigenstate for a typical realization of the disorder.
+
+\medskip
+In their numerical study of resonances extending across a chain,
+Morningstar et al.\ \cite[Fig.~14 and (35)]{MCKLH} examined the
+distribution of the minimum gap in a Floquet circuit in connection with
+limited level attraction. In numerical work on the random-field
+XXZ chain, Colbois, Alet, and Laflorencie
+\cite{CAL} observed a marked difference between typical and averaged
+longitudinal correlations at intermediate disorder. In subsequent
+work on the random-field Heisenberg chain, Laflorencie, Colbois, and
+Alet \cite{LCA} identified nearly degenerate pairs of eigenstates with
+correlations of order one across the system.
+
+\medskip
+Abanin et al.\ \cite[Section~II.B of the preprint]{ABD} have suggested
+on physical grounds that a failure of limited level attraction would
+require additional symmetries. In our examples, the projections recording
+the occurrences of certain
+spin configurations commute with the Hamiltonian
+(Section~\ref{ssec:words}). Even within the sector of zero
+magnetization, their joint eigenspaces give a decomposition into
+invariant subspaces.
+For examples of such Hilbert space fragmentation in constrained
+systems, see \cite{Sala,KHN}, and for an algebraic formulation, see
+\cite{MM}. We show in Section~\ref{sec:memory} that in both of our
+examples local spin memory persists for all time.
+
+\medskip
+Borgnia et al.\ \cite[Example~I.1]{BFG} give an example of a localized
+chain of free fermions for which the minimum spacing is identically
+zero. They subtract the sample mean from the random potential so that
+the vacuum and the filled chain have the same energy. On each subspace
+of fixed particle number, this amounts to adding a scalar to the
+Hamiltonian and hence leaves all the spacings unchanged. In our
+examples, the spectrum is almost surely simple and \eqref{eq:exp}
+holds in the sector of zero magnetization whenever $n$ is even.
+
+For a chain with localized integrals of motion, Borgnia et al.\
+\cite[Theorem~I.20]{BFG} characterize the stability of this property
+under arbitrary Hermitian perturbations of operator norm at most
+$e^{-an}$, for $a>0$ fixed. The upper bound in \cite[(I.44)]{BFG} on
+the probability of a small spacing at a single exponential scale
+decays like an inverse power of $n$ and is compatible with
+\eqref{eq:exp}. Here the change in the matrices $W_I$ leading to
+\eqref{eq:corr} is fixed independently of the disorder, $n$, and
+$\gamma$. The perturbation can be made arbitrarily small in the
+weighted norm of \eqref{eq:small}.
+
+\begin{samepage}
+\subsection{An obstruction to quasi-local diagonalization}\label{ssec:obstruction}
+
+In measuring how far an observable spreads under conjugation, De Roeck,
+Hannani, and Huveneers \cite[Theorem~1]{DHH} count only sites outside a
+random set $\mathcal R_n$. Thus, a large correlation
+between distant spins could be consistent with the locality estimate if
+$\mathcal R_n$ covered the intervening sites. What matters here is the
+locality of the events defining $\mathcal R_n$.
+\par
+\end{samepage}
+
+More precisely, given $c>0$ and $0<\alpha<1$, suppose that
+\begin{equation}\label{eq:cover}
+ \mathcal R_n=\bigcup_{I:\,B_I\ {\rm occurs}} I,\qquad
+ \PP(B_I)\le\gamma^{c|I|^\alpha},
+\end{equation}
+where $B_I$ is measurable with respect to the $h_x$ for $x\in I$
+and the $\xi_J$ for $J\subseteq I$. For $S\subseteq[1,n]$, set
+$\ell_n(S)\defeq|S\setminus\mathcal R_n|$. We use only one of the two
+conjugations in \cite[(1.6)--(1.7)]{DHH} and
+test it only on translates of \eqref{eq:J}.
+\begin{samepage}
+\begin{proposition}\label{prop:obstruction}
+Fix $0<\lambda\le1$ and $0<\gamma\le1/8$. For $n\ge2$, suppose $\mathcal R_n$
+satisfies \eqref{eq:cover} and $U$ is a measurable unitary with $U^\dagger
+H_nU$ diagonal in the spin basis. For $S_x=[x,x+1]$, suppose almost surely for
+every $1\le x<n$ that
+\begin{equation}\label{eq:local}
+ U^\dagger J_x U=\sum_{I\supseteq S_x} A_{x,I},\qquad
+ \sum_{I\supseteq S_x}\gamma^{-c\ell_n(I\setminus S_x)}\|A_{x,I}\|\le C_n,
+\end{equation}
+where $A_{x,I}$ is supported in $I$ and $C_n$ may be random. Then for every
+fixed $0<p\le\infty$, as $n\to\infty$,
+\begin{equation}\label{eq:cost}
+ \log\|C_n\|_{L^p}\ge
+ \frac{c|\log\gamma|}{2}\,\EE\,\ell_n([1,n])-O\big((\log n)^{2/\alpha}\big).
+\end{equation}
+The implicit constant depends only on $c,\alpha,\gamma,\lambda,p$.
+\end{proposition}
+\end{samepage}
+\pagebreak[3]
+
+For each $j\ge1$, at most $j$ intervals of length $j$ contain a given site.
+Consequently, \eqref{eq:cover} implies
+\begin{equation}\label{eq:rho}
+ \sup_x\PP(x\in\mathcal R_n)\le
+ \rho\defeq\sum_{j\ge1}j\gamma^{cj^\alpha}.
+\end{equation}
+For fixed $c,\alpha$, the right-hand side tends to zero as
+$\gamma\downarrow0$. As soon as $\rho<1$, we have
+$\EE\ell_n([1,n])\ge(1-\rho)n$. Thus, every fixed positive moment
+of $C_n$ grows at least exponentially in $n$. In particular, for
+any fixed $\lambda>0$, there are no $c,\alpha,C,\gamma_0$ for which
+conclusions (i) and (ii) of \cite[Theorem~1]{DHH} hold for all $n$
+and $0<\gamma<\gamma_0$. Indeed, these conclusions would give
+\eqref{eq:local} with $C_n=C$.
+
+The uniformity in $\gamma$ is essential here. At fixed $\gamma$ and
+sufficiently small $c$, one can have $\mathcal R_n=[1,n]$ surely. For example,
+for $n\ge2$ and $u=\gamma^c\ge 2^{-1/2}$, take
+\begin{equation}
+ B_{\{x\}}=\{h_x<u\},\qquad
+ B_{[x,x+1]}=\{\max(h_x,h_{x+1})\ge u\},
+\end{equation}
+with all other events empty. Since $1-u^2\le u^2\le u^{2^\alpha}$,
+\eqref{eq:cover} holds. Using only the full interval in \eqref{eq:local} then
+gives $C_n=1$ for every diagonalization. The same choice works for both
+conjugations of arbitrary observables, and the full diagonal Hamiltonian has
+norm at most $n/(1-\gamma)$.
+
+\subsection{Idea of the proof}\label{ssec:idea}
+
+The point of the construction is the disparity between the length of
+an interval and the dimension of its spin space. On an interval of
+length $4m+10$, we arrange for two levels to have a spacing of at most
+$2Tq^{2^{m-1}}$ on an event of probability at least
+$\frac12(qT/(4m))^m$. Here $T=\gamma^{4m+10}$ is the prefactor of the random
+amplitude $\xi_I$ in \eqref{eq:H}, and we may choose $q\in(0,1/4)$. For
+fixed $\gamma,q$, the negative logarithm of the probability is thus
+at most of order $m^2$, while that of the spacing is at least of
+order $2^m$. In particular, by taking $q$ sufficiently small, we can
+make the spacing smaller than the strength of the interaction
+between two such intervals at a distance of order $2^m$.
+
+The elementary observation in Section~\ref{sec:doublet} is that such a
+splitting can be realized as twice the least singular value of a
+bidiagonal matrix of size $2^{m-1}$. The entries on the diagonal are
+linear forms in $m$ differences of fields shifted by the neighboring Ising
+couplings. The product of these entries governs the splitting. To realize
+this matrix in the spin
+chain, we encode each of the $2^m$ sign configurations by a word of
+length $4m+10$. The words have the property that two occurrences,
+even of words of different lengths, are either identical or disjoint.
+This allows us to prescribe the interaction on every translate of
+every such interval simultaneously.
+
+Taking $m=\lceil\log_2 n\rceil$, we see in Section~\ref{ssec:one} that a
+single such interval suffices to violate \eqref{eq:LLA}, irrespective
+of the value of $\lambda$. For $\lambda=0$, we can diagonalize the
+Hamiltonian on each word separately. The corresponding changes of
+basis commute, and we show in Section~\ref{sec:positive} that their
+product gives the desired quasi-local diagonalization.
+
+For $\lambda>0$, we couple two words by a rank-one operator on their
+tensor product. Its strength can be much smaller than the distance
+from either pair of levels to the rest of the spectrum of its word,
+yet much larger than either splitting. One of the four eigenvectors
+arising from the two pairs is then close to a prescribed entangled
+state. In Section~\ref{sec:proof}, we use this eigenvector to prove
+\eqref{eq:corr} and Proposition~\ref{prop:obstruction}. The key point
+for the latter is that the event producing this state is independent
+of the disorder in the interval between the two words.
+
+Finally, in Section~\ref{sec:further}, we prove the assertions about
+spin memory and magnetization transfer and show that both
+counterexamples persist for a single family of interactions decaying
+faster than $\exp(-R^p)$ for every $p>0$, where $R$ denotes the length
+of the interval. The number of spins on which an individual term acts
+remains unbounded.
+
+\subsection*{Statement on AI use}
+The author used OpenAI's Astra-6.3 in ChatGPT and Codex to develop
+and check mathematical arguments, to search the literature, and to
+draft and revise this note. Opus~5.6 and Gemini~Carbon~4 were used
+in two rounds of independent review of earlier drafts. Gemini~4~Neon
+was used for an independent literature search and citation audit.
+
+\pagebreak[3]
+\section{Construction of the interaction and failure of limited level attraction}\label{sec:implementation}
+
+We construct the interactions of Theorem~\ref{th:main} and prove
+assertion (1) of the theorem.
+
+\subsection{A pair of nearly degenerate eigenvalues}\label{sec:doublet}
+
+We begin with the finite-dimensional observation underlying both
+examples. The form of the diagonal part of the matrix below is
+dictated by the random field in \eqref{eq:H}. Our freedom is in
+the choice of the perturbation $V$, which must be independent of
+the field.
+
+Fix $m\ge 3$ and put $D=2^{m-1}$. Enumerate the sign vectors $s\in\{-1,1\}^m$
+with first coordinate $+1$ as $s^1,\ldots,s^D$, where
+\begin{equation}\label{eq:signs}
+ s^1=(1,1,\ldots,1),\qquad s^D=(1,-1,1,\ldots,1).
+\end{equation}
+We order the remaining vectors lexicographically. Identifying
+$\C^{2^m}$ with the space spanned by the orthonormal basis
+$(\ket{s})_{s\in\{-1,1\}^m}$, we set
+\begin{equation}\label{eq:pq}
+ p_j=2^{-1/2}(\ket{s^j}+\ket{-s^j}),\qquad
+ q_j=2^{-1/2}(\ket{s^j}-\ket{-s^j}).
+\end{equation}
+Define a real symmetric contraction $V$ by
+\begin{equation}\label{eq:V}
+ V=\sum_{j=1}^{D-1}\big(\ket{p_{j+1}}\bra{q_j}
+                 +\ket{q_j}\bra{p_{j+1}}\big).
+\end{equation}
+Observe that $V$ interchanges $q_j$ and $p_{j+1}$ for $1\le j<D$
+and vanishes on the span of $p_1,q_D$. For $v\in\R^m$ and $t>0$,
+consider
+\begin{equation}\label{eq:K}
+ K(v,t)=\diag_{s}(s\cdot v)+t V.
+\end{equation}
+Since the diagonal operator in \eqref{eq:K} interchanges $p_j$ and
+$q_j$ up to the factor $s^j\cdot v$, we have, in the ordered basis
+$p_1,\ldots,p_D,q_1,\ldots,q_D$,
+\begin{equation}\label{eq:block}
+ K(v,t)=
+ \begin{pmatrix}0&M\\ M^*&0\end{pmatrix},\qquad
+ M=\diag(d_1,\ldots,d_D)+t S,\quad
+ d_j=s^j\cdot v,\quad S_{i j}=\Id_{i=j+1}.
+\end{equation}
+We denote by $P_0$ the orthogonal projection onto $\operatorname{span}\{p_1,q_D\}$.
+
+In the basis $p_1,q_1,\ldots,p_D,q_D$, the matrix in
+\eqref{eq:block} is the one-particle Hamiltonian of an open
+Su--Schrieffer--Heeger chain with successive hopping amplitudes
+$d_1,t,d_2,t,\ldots,t,d_D$. The recursion in the proof below is
+the usual one for an approximate zero-energy edge state
+(cf.~\cite[(1.44)--(1.45) of the preprint]{AOP}).
+
+\begin{lemma}\label{lem:split}
+If $\max_j|d_j|\le qt$ with $0<q<1/4$, the two central eigenvalues of $K$ are
+$\pm\sigma$, where
+\begin{equation}\label{eq:sg}
+ \sigma=s_{\min}(M)\le t q^D.
+\end{equation}
+All other eigenvalues lie within $qt$ of $t$ or $-t$. The spectral projection
+$P$ of the central pair satisfies $\|P-P_0\|\le 2q$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:block}, the eigenvalues of $K$ are the singular values
+of $M$ and their negatives. As $tS$ has $D-1$ singular values equal
+to $t$ and one equal to zero, the assertion about the noncentral
+eigenvalues follows immediately from $\|\diag(d_1,\ldots,d_D)\|\le qt$.
+
+To estimate the remaining singular value, we solve all but the last
+equation in $M^*u=0$. More precisely, we set
+\begin{equation}
+ u_1=1,\qquad u_{j+1}=-\frac{d_j}{t}u_j
+ =(-1)^j\prod_{i=1}^j\frac{d_i}{t},\qquad 1\le j<D.
+\end{equation}
+Since $M^*u=d_Du_De_D$ and $\|u\|\ge1$, we obtain
+\begin{equation}
+ s_{\min}(M)=s_{\min}(M^*)\le\frac{\|M^*u\|}{\|u\|}
+ \le |d_Du_D|=t\prod_{j=1}^D\frac{|d_j|}{t}\le tq^D.
+\end{equation}
+Finally, $V^2=\Id-P_0$ and $\|KP\|\le tq^D$. Since the projections
+$P,P_0$ have the same rank, we conclude that
+\begin{equation}
+ \|P-P_0\|=\|(\Id-P_0)P\|=\|VP\|
+ \le t^{-1}\big(\|KP\|+\|\diag_s(s\cdot v)P\|\big)
+ \le q^D+q\le2q. \qedhere
+\end{equation}
+\end{proof}
+
+\subsection{Spin configurations and invariant subspaces}\label{ssec:words}
+We now explain how to realize the matrix \eqref{eq:K} in the spin
+chain. There are two issues. The field variables in \eqref{eq:H}
+are nonnegative, and we want all the configurations in
+\eqref{eq:pq} to have the same magnetization. We therefore represent
+each $s_j$ by the pair $(s_j,-s_j)$, so that the corresponding
+coefficient is a difference of fields. We also have to ensure that
+translates of the interaction, including those acting on intervals
+of different lengths, do not destroy the subspace on which we realize
+\eqref{eq:K}. This is the reason for the additional fixed spins in
+the definition below.
+
+In the $Z$ basis, write $+$ and $-$ for the two spin values. For each $m\ge 8$, set
+\begin{equation}\label{eq:lengths}
+ k_m=4m+10,\qquad \mathcal D_m=\{2^m,\ldots,2^{m+1}-1\}.
+\end{equation}
+For a sign vector $s$ of length $m$, form the word of length $k_m$
+\begin{equation}\label{eq:word}
+ w_m(s)=(+,+,+,+,-)\,
+ \prod_{j=1}^m (s_j,-s_j,+,-)\,
+ (+,-,-,-,-),
+\end{equation}
+where the product denotes concatenation. Identifying $+$ with $1$
+and $-$ with $0$, we see that these words form a subfamily of the
+variable-length non-overlapping code of Bilotta
+\cite[Definition~2.2, Proposition~2.2 and Corollary~2.1 of the preprint]{Bil}
+with parameter $4$. Our choice of the interior ensures that each
+word is neutral and that the variable spins occur in adjacent opposite
+pairs.
+
+For completeness, let us verify the nonoverlap property. The only run of
+four pluses is the initial one, and the only run of
+four minuses is the terminal one. Consequently, if two occurrences
+intersect, they coincide as intervals. Indeed, an overlap of length
+at most three between a suffix and a prefix is impossible. In a longer
+overlap, the four pluses force the starting positions to coincide, and
+the four minuses then force the endpoints to coincide. The same
+argument rules out strict containment.
+
+We denote by $\cK_m\subset\cH_{k_m}$ the $2^m$-dimensional subspace
+spanned by the $\ket{w_m(s)}$. Hereafter, the identification of
+$\ket{s}$ with $\ket{w_m(s)}$ allows us to regard $V$ as an operator
+on $\cK_m$ and $p_j,q_j$ as elements of $\cK_m$.
+
+For an interval $I$ of length $k_m$, let $P_I$ be the projection onto $\cK_m$ on
+$I$, tensored with the identity elsewhere. We call such intervals word
+intervals. Let $V_I$ be \eqref{eq:V} on $\cK_m$, extended by zero on its
+orthogonal complement in $\cH_{k_m}$. Take $W_1=Z$ and $W_2=Z\otimes Z$. For
+$|F|>2$, $W_F(\lambda)$ is the sum of the following two terms, each understood
+to be zero if the corresponding condition on $|F|$ is not satisfied.
+\begin{enumerate}
+\item If $|F|=k_m$, the first term is $V_F$.
+\item If $|F|=k_m+r$ for $r\in\mathcal D_m$, the second term is
+\begin{equation}\label{eq:bridge}
+ \lambda\pr{\Omega_m}_{\mathrm{ends}}\otimes\Id_{\mathrm{middle}},
+ \qquad \Omega_m=\frac{p_1\otimes p_1+q_D\otimes q_D}{\sqrt2}.
+\end{equation}
+The two ends are the first and last $k_m$ sites of $F$, whose starting
+positions differ by $r$.
+\end{enumerate}
+There is at most one choice in each rule, since the sets
+$k_m+\mathcal D_m$ are disjoint. Suppose both rules apply. A word
+on $F$ cannot contain a word on either of its ends. Thus the two
+operators act on orthogonal subspaces, and their sum is a contraction.
+We emphasize that both terms are multiplied by the \emph{same} random
+variable $\xi_F$ in \eqref{eq:H}.
+
+\pagebreak[3]
+The matrices $W_F(\lambda)$ are real symmetric. Since every word has
+magnetization zero, the interaction preserves magnetization. Only the
+second term depends on $\lambda$. Since $k_m+r\ge k_8+2^8=298$, we find, for
+every site $x$,
+\begin{equation}
+ \begin{aligned}
+ \sum_{F\ni x}e^{b|F|}\|\Delta\Phi_F\|
+ &\le \lambda\sum_{\ell\ge298}(e^b\gamma)^\ell
+       \sum_{\substack{F\ni x\\|F|=\ell}}1
+ \le \lambda\sum_{\ell\ge298}\ell(e^b\gamma)^\ell,
+ \end{aligned}
+\end{equation}
+which gives \eqref{eq:small}.
+
+We claim that each $P_I$ commutes with $H_n$. Indeed, by nonoverlap,
+for two distinct word intervals $I,I'$ with nonempty intersection,
+\begin{equation}\label{eq:nonoverlap}
+ P_IP_{I'}=0,\qquad P_IV_{I'}=V_{I'}P_I=0,
+\end{equation}
+where the second identity follows from $V_{I'}=P_{I'}V_{I'}P_{I'}$.
+For \eqref{eq:bridge} we apply the same argument to each end separately.
+If an end coincides with $I$, the operator preserves the word subspace
+there. If both ends miss $I$, it acts as the identity on $I$, even if
+its middle crosses $I$. Finally, all the diagonal terms commute with
+$P_I$, as desired.
+
+\subsection{The effective fields}\label{ssec:fields}
+The first and last letters of each word are fixed. The two Ising bonds crossing
+its boundary therefore act as fields on the neighboring exterior sites,
+whenever these sites are present. Inside $I$, the field and Ising terms,
+together with $\gamma^{k_m}\xi_I V_I$, restrict to $K(v,t)+c_I\Id$ on $\cK_m$.
+The scalar $c_I$ collects the contributions from the fixed letters, the bonds
+between fixed letters, and the bonds within the variable pairs. In
+Sections~\ref{ssec:one} and~\ref{ssec:two}, we include the scalar
+terms $c_I\Id$ and the boundary fields of all the designated words
+in the Hamiltonian $H_{\rm rest}$ on the remaining spins.
+
+Put $f_x=h_x+\gamma\xi_{\{x\}}$ and $b_x=\gamma^2\xi_{[x,x+1]}$.
+In a designated interval $I$, let $a_j$ denote the position of $s_j$ in
+\eqref{eq:word}. The four consecutive spins starting at $a_j-1$ are
+$(-,s_j,-s_j,+)$. Thus the fields on the middle two sites and the
+three bonds incident to these sites contribute
+\begin{equation}
+ \begin{aligned}
+ &f_{a_j}s_j-f_{a_j+1}s_j-b_{a_j-1}s_j-b_{a_j}s_j^2-b_{a_j+1}s_j\\
+ &\qquad=(f_{a_j}-f_{a_j+1}-b_{a_j-1}-b_{a_j+1})s_j-b_{a_j}.
+ \end{aligned}
+\end{equation}
+Absorbing the last term into $c_I$, we obtain
+\begin{equation}\label{eq:params}
+ t=\gamma^{k_m}\xi_I,\qquad
+ v_j=f_{a_j}-f_{a_j+1}-b_{a_j-1}-b_{a_j+1}.
+\end{equation}
+
+Condition on the $\xi$'s. The variables $v_j$ are independent, since the
+pairs of fields are disjoint. Each $v_j$ is the difference of two
+independent uniform random
+variables on $[0,1]$, shifted by at most $\gamma+2\gamma^2<1/4$ in
+absolute value. The unshifted difference has density $(1-|u|)_+$.
+Consequently, the conditional densities are at most one everywhere
+and at least $1/2$ on $[-1/4,1/4]$. With $T=\gamma^{k_m}$ and $0<q<1/4$,
+we obtain
+\begin{equation}\label{eq:event}
+ \begin{aligned}
+ \PP\left(\left.\max_j|v_j|\le\frac{qT}{4m}\ \right|\ (\xi_J)_J\right)
+ &=\prod_{j=1}^m\PP\left(\left.|v_j|\le\frac{qT}{4m}\ \right|\ (\xi_J)_J\right)
+ \ge \left(\frac{qT}{4m}\right)^m.
+ \end{aligned}
+\end{equation}
+For disjoint intervals, the field restrictions are conditionally
+independent, so the lower bounds multiply. On the event in
+\eqref{eq:event}, provided $t\ge T/4$, we have
+\begin{equation}
+ \max_{1\le j\le D}|s^j\cdot v|\le\sum_{i=1}^m|v_i|
+ \le \frac{qT}{4}\le qt,
+\end{equation}
+which is precisely the hypothesis of Lemma~\ref{lem:split}.
+
+\pagebreak[3]
+\subsection{Simplicity of the spectrum and failure of limited level attraction}\label{ssec:one}
+Fix $n,\gamma,\lambda$ and condition on the interaction amplitudes. The
+discriminant of the characteristic polynomial of $H_n$ is a polynomial
+in the $h_x$. To see that it does not vanish identically, take
+$h_x=M2^x$. The signed sums of powers of two are distinct. Indeed,
+if $j$ is the last site at which two configurations $\sigma,\sigma'$
+differ, then
+\begin{equation}
+ \left|\sum_{x=1}^n 2^x(\sigma_x-\sigma'_x)\right|
+ \ge 2\left(2^j-\sum_{x=1}^{j-1}2^x\right)=4.
+\end{equation}
+The interaction has norm independent of $M$, so the spectrum is
+simple for $M$ sufficiently large. The zero set of the discriminant
+therefore has Lebesgue measure zero, in particular in $[0,1]^n$.
+
+We turn to the proof of \eqref{eq:exp}. Once a word occurs
+on $I$, the only terms in $H_n$ that can couple its variable spins
+to the rest of the chain are those of the form \eqref{eq:bridge}
+having $I$ as one of their two ends.
+For $n\ge129$, set $m=\lceil\log_2 n\rceil\ge8$ and take $I$ to be the first
+$k_m$ sites. Since $2^m\ge n$, an interval of length $k_m+r$ with
+$r\in\mathcal D_m$ cannot be contained in $[1,n]$. Consequently, the
+restriction of $H_n$ to $\cK_m\otimes\cH_{n-k_m}$ is of the form
+\begin{equation}\label{eq:one}
+ H_n= K(v,t)\otimes\Id+\Id\otimes H_{\rm rest}.
+\end{equation}
+On the event that $\xi_I\ge1/2$ and the field restriction in
+\eqref{eq:event} holds with $q=e^{-2a-4}$, we apply Lemma~\ref{lem:split}.
+Adding the same eigenvalue of $H_{\rm rest}$ to each of the two
+central eigenvalues of $K(v,t)$, we obtain, since $D\ge n/2$,
+\begin{equation}
+ g_n\le 2tq^D\le 2e^{-(a+2)n}<e^{-an}.
+\end{equation}
+We first condition on the $\xi$'s and then integrate over
+$\{\xi_I\ge1/2\}$. By \eqref{eq:event},
+\begin{equation}
+ \PP(g_n<e^{-an})\ge \frac12\left(\frac{q\gamma^{k_m}}{4m}\right)^m.
+\end{equation}
+Since $k_m\le21m/4$, $\log(4m)\le m/2$ and $m\le(8/7)\log_2 n$,
+\begin{equation}
+ \begin{aligned}
+ -\log\PP(g_n<e^{-an})
+ &\le\log 2+m\big(2a+4+\log(4m)+k_m|\log\gamma|\big)\\
+ &\le\tfrac{21}{4}(1+a+|\log\gamma|)m^2\\
+ &\le15(1+a+|\log\gamma|)(\log n)^2.
+ \end{aligned}
+\end{equation}
+This proves \eqref{eq:exp}.
+
+For $n$ even, $H_{\rm rest}$ preserves the nontrivial subspace
+of zero magnetization of the remaining $n-k_m$ spins. Choosing the common
+eigenvalue in this subspace gives the assertion in the neutral sector, since
+each word has magnetization zero.
+
+The same argument gives information at still smaller scales. Indeed, for any
+real $s\ge n\ge129$ with $4\lceil\log_2 s\rceil+10\le n$, choose
+$m=\lceil\log_2 s\rceil$ and $q=e^{-4}$. Again $2^m\ge n$, and now $D\ge s/2$.
+Thus, both for the full spectrum and, when $n$ is even, for the spectrum in the
+sector of zero magnetization,
+\begin{equation}\label{eq:finer-spacing}
+ \PP(g_n<e^{-s})\ge\exp\big[-15(1+|\log\gamma|)(\log s)^2\big].
+\end{equation}
+In particular, $s=n^p$ is admissible for every fixed $p\ge1$ once $n$ is large
+enough.
+
+Imbrie \cite[(5.8)]{I} also discusses a weakening of his
+Assumption~A2. As in \cite[(I.42)]{BFG}, we understand the proposed
+estimate to hold with the same constants for all $n$ and all
+sufficiently small $\widetilde\e>0$. Even this weaker estimate fails
+for our examples.
+Indeed, taking $s=n^2$ in \eqref{eq:finer-spacing} and
+$\widetilde\e=e^{-n}$ in the proposed upper bound, we would have,
+for some fixed $\nu,c_4>0$ and all sufficiently large $n$,
+\begin{equation}
+ e^{-60(1+|\log\gamma|)(\log n)^2}
+ \le\PP(g_n<e^{-n^2})
+ \le e^{-\nu n(1+c_4(\log n)^2)},
+\end{equation}
+which is impossible for fixed $\gamma$.
+
+If we prescribe a single sufficiently small value of $\widetilde\e$
+and allow $\nu,c_4$ to depend on it, then \eqref{eq:exp} does not
+rule out such an estimate.
+
+\pagebreak[3]
+\subsection{The small-spacing exponent for the finite-dimensional model}\label{ssec:exponent}
+In the proof of \eqref{eq:exp}, we let $m$ grow with $n$. Returning to
+the matrix $K$ of Section~\ref{sec:doublet}, one might ask whether, for
+fixed $m\ge3$, the power $D$ in \eqref{eq:sg} gives the correct order
+of the probability of a small spacing. We answer this question for
+completeness. The following proposition is not needed for the proof
+of Theorem~\ref{th:main}.
+
+\begin{proposition}\label{prop:exact}
+Suppose the law of $v$ has bounded support and a bounded density which is
+bounded from below by a positive constant in a neighborhood of the origin. Let
+$t$ be independent of $v$, positive and bounded above. Then, for fixed $m$ and
+sufficiently small $\e$,
+\begin{equation}\label{eq:exponent}
+ c_m \e^{m/D}\le \PP(2s_{\min}(M)<\e)\le C_m\e^{m/D}.
+\end{equation}
+The constants may depend on the two laws. If $t$ is bounded away from zero, the
+same two-sided estimate holds for $\gap(K)$.
+\end{proposition}
+
+\begin{proof}
+Choose $t_0>0$ such that $\PP(t\ge t_0)>0$. On the event
+$\{t\ge t_0,\ \|v\|_\infty<c\e^{1/D}\}$, we may apply
+Lemma~\ref{lem:split} with $q=mc\e^{1/D}/t$ for $\e$ sufficiently
+small. Thus,
+\begin{equation}
+ \gap(K)\le 2s_{\min}(M)\le 2t\left(\frac{mc\e^{1/D}}{t}\right)^D
+ \le 2(mc)^D t_0^{1-D}\e<\e,
+\end{equation}
+where we have chosen $c$ sufficiently small. By independence and the
+lower bound on the density of $v$ near the origin,
+\begin{equation}
+ \PP(2s_{\min}(M)<\e)\ge
+ \PP(t\ge t_0)\PP(\|v\|_\infty<c\e^{1/D})\ge c_m\e^{m/D}.
+\end{equation}
+
+For the reverse inequality, observe that
+\begin{equation}\label{eq:det}
+ F(v)\defeq \prod_{j=1}^D |s^j\cdot v|=|\det M|
+ \le \|M\|^{D-1}s_{\min}(M).
+\end{equation}
+For the upper bound on $\PP(\gap(K)<\e)$ when $t\ge t_0$ almost surely,
+we order the basis as $p_1,q_1,\ldots,p_D,q_D$. In this basis, $K$ is
+tridiagonal with successive off-diagonal entries $d_1,t,d_2,\ldots,t,d_D$.
+Deleting the last row and the first column of $z-K$ gives a triangular
+matrix. Hence, for every $z\in\C$,
+\begin{equation}
+ |\adj(z-K)_{1,2D}|=t^{D-1}\prod_{j=1}^D|d_j|=t^{D-1}F(v).
+\end{equation}
+At a simple eigenvalue $\lambda$, the adjugate is the eigenprojection
+multiplied by $\prod_{\mu\ne\lambda}(\lambda-\mu)$, counting
+multiplicities. Taking $\lambda$ in a closest pair, we obtain
+\begin{equation}
+ t^{D-1}F(v)\le\|\adj(\lambda-K)\|
+ =\prod_{\mu\ne\lambda}|\lambda-\mu|
+ \le (2\|K\|)^{2D-2}\gap(K).
+\end{equation}
+If $K$ has a multiple eigenvalue, the adjugate vanishes there, so the
+inequality between the first and last members still holds.
+
+Since $\|K\|$ and the density of $v$ are bounded, it suffices in both
+cases to prove
+\begin{equation}
+ \big|\{v\in\R^m:F(v)<b\}\big|\le C_m b^{m/D},\qquad b>0.
+\end{equation}
+This estimate is a special case of Thunder's criterion for the
+finiteness of the volume of a sublevel set of a decomposable form
+\cite[Proposition and proof of Lemma~5]{Thu}. We give a direct proof
+for the present family of linear forms.
+
+Order the forms $s^j\cdot v$ by increasing absolute value at $v$. Going through
+the list in this order, retain a form if its coefficient vector is
+linearly independent of those previously retained. Denote the absolute values
+of the selected forms by $x_1\le\cdots\le x_m$. There are indeed $m$
+such forms, since the sign vectors span $\R^m$.
+
+\pagebreak[3]
+An $i$-dimensional subspace of $\R^m$ contains at most $2^{i-1}$ of
+our representatives. Indeed, projection onto some $i$ coordinates is
+injective on the subspace, so it contains at most $2^i$ sign vectors,
+which come in opposite pairs. Put $b_0=0$ and $b_i=2^{i-1}$ for
+$1\le i\le m$. All the forms preceding the $i$-th retained form lie
+in the span of the first $i-1$ retained forms. Thus, every form at a
+position strictly after $b_{i-1}$ has absolute value at least $x_i$.
+Since $b_m=D$, we conclude that
+\begin{equation}\label{eq:ordered-product}
+ F(v)\ge\prod_{i=1}^m x_i^{b_i-b_{i-1}}.
+\end{equation}
+Fix one of the finitely many choices of basis and signs. The coefficient
+matrix is invertible with integer entries, so its absolute determinant
+is at least one. It suffices, therefore, to bound the volume in the $x$
+variables. Discarding a set of measure zero, we may
+suppose that $0<x_1<\cdots<x_m$. Making the change of variables
+\begin{equation}
+ y=x_m,\qquad r_i=\frac{x_i}{x_{i+1}}\quad (1\le i<m),
+\end{equation}
+we have $0<r_i<1$ and $x_i=y\prod_{j=i}^{m-1}r_j$.
+It follows from \eqref{eq:ordered-product} that
+\begin{equation}
+ F(v)\ge\prod_{i=1}^m x_i^{b_i-b_{i-1}}
+     =y^{b_m}\prod_{j=1}^{m-1}r_j^{\sum_{i=1}^j(b_i-b_{i-1})}
+       =y^D\prod_{j=1}^{m-1}r_j^{b_j}.
+\end{equation}
+Consequently, on $\{F<b\}$,
+\begin{equation}
+ 0<y<b^{1/D}\prod_{j=1}^{m-1}r_j^{-b_j/D}.
+\end{equation}
+
+The derivative of the map $(r_1,\ldots,r_{m-1},y)\mapsto(x_1,\ldots,x_m)$
+is upper triangular with diagonal entries $x_2,\ldots,x_m,1$. Its Jacobian is therefore
+\begin{equation}
+ \prod_{i=2}^m x_i=y^{m-1}\prod_{i=1}^{m-1}r_i^{i-1}.
+\end{equation}
+Integrating first in $y$, we see that the contribution of the piece under
+consideration to the volume of $\{F<b\}$ is at most
+\begin{equation}
+ \begin{aligned}
+ &\int_{(0,1)^{m-1}}\!
+ \left(\int_0^{b^{1/D}\prod_{j=1}^{m-1}r_j^{-b_j/D}}y^{m-1}\dd y\right)
+ \prod_{i=1}^{m-1} r_i^{i-1}\dd r_1\cdots\dd r_{m-1}\\
+ &\qquad=\frac{b^{m/D}}{m}\prod_{i=1}^{m-1}
+    \int_0^1r^{i-1-mb_i/D}\dd r
+ =\frac{b^{m/D}}{m}\prod_{i=1}^{m-1}\int_0^1r^{i-1-m2^{i-m}}\dd r.
+ \end{aligned}
+\end{equation}
+To see that all the integrals converge, observe that $i2^{-i}$ is
+nonincreasing for $i\ge1$ and strictly decreasing for $i\ge2$.
+Thus $m2^{i-m}<i$ for $1\le i<m$ and $m\ge3$.
+Summing over the choices of basis and signs proves the desired bound.
+For $m=2$, the corresponding integral is logarithmically divergent,
+as is also seen from $F(v)=|v_1^2-v_2^2|$.
+\end{proof}
+
+By the density bounds in Section~\ref{ssec:fields} and the independence
+of $\xi_I$ and $v$, Proposition~\ref{prop:exact} gives \eqref{eq:exponent}
+for the spacing of the two central eigenvalues of $K$ with the
+parameters \eqref{eq:params}.
+
+\section{Quasi-local diagonalization and decay of correlations at \texorpdfstring{$\lambda=0$}{\unichar{955} = 0}}\label{sec:positive}
+
+We now prove assertion (2) of Theorem~\ref{th:main}. The small spacings
+produced in Section~\ref{ssec:one} occur also for
+$\lambda=0$. They cause no difficulty here, since we can diagonalize
+the Hamiltonian on each word separately. To control the change of basis
+on a word, it suffices to estimate the spacings of its
+\emph{unperturbed} diagonal part.
+
+\subsection{Diagonalization by commuting rotations}\label{ssec:rotations}
+For each word interval $I$ of length $k=k_m$, let $D_I^0=\diag_s(s\cdot v)$ on
+$\cK_m$. Set
+\begin{equation}\label{eq:bad}
+ B_I=\{\gap(D_I^0)<\gamma^{k/2}\},\qquad
+ \mathcal R=\bigcup_{I:\,B_I\ {\rm occurs}}I.
+\end{equation}
+For intervals of any other length, we set $B_I=\varnothing$. By
+\eqref{eq:params}, $B_I$ is measurable with respect to the disorder
+in $I$. Given $s\ne s'$, choose $j$ with $s_j\ne s'_j$. Conditionally
+on all the disorder except $h_{a_j}$, the difference $(s-s')\cdot v$
+is affine in $h_{a_j}$ with slope $\pm2$. Hence
+\begin{equation}\label{eq:bad-prob}
+ \PP(B_I)\le \sum_{s\ne s'}\PP\big(|(s-s')\cdot v|<\gamma^{k/2}\big)
+ \le 4^m\gamma^{k/2}\le\gamma^{k/3},
+\end{equation}
+where we used $4^m\gamma^{k/6}\le 2^{2m-k/2}\le1$.
+Thus \eqref{eq:cover} holds with $c=1/6$ and every $0<\alpha<1$.
+In fact, summing only over word intervals, we find
+\begin{equation}
+ \sup_x\PP(x\in\mathcal R)\le\sum_{m\ge8}k_m\gamma^{k_m/3}
+ \le \sum_{m\ge8}(4m+10)2^{-4m-10}<1.1\cdot10^{-11}.
+\end{equation}
+
+Let us order the diagonal entries of $D_I^0$ and the eigenvalues
+of $K(v,t)$ increasingly, with multiplicities. Denote by $\mu_s$ the
+eigenvalue of the same index as $s\cdot v$. We define a unitary $U_I$
+on $\cK_m$ by requiring that
+\begin{equation}
+ K(v,t)U_I\ket{s}=\mu_sU_I\ket{s},\qquad
+ \bra{s}U_I\ket{s}\ge0,
+\end{equation}
+and extend it by the identity on $\cK_m^\perp$.
+
+These choices can be made measurably. For instance,
+we break ties in the ordering of the diagonal entries lexicographically
+and obtain an orthonormal basis of each eigenspace by applying
+Gram--Schmidt to the projections of the ordered coordinate vectors,
+discarding zero vectors. When an overlap vanishes, we take the
+first nonzero coordinate to be positive.
+
+Since $\|K(v,t)-D_I^0\|\le t$, we have $|\mu_s-s\cdot v|\le t$.
+Consequently, on $B_I^c$,
+\begin{equation}
+ \min_{s'\ne s}|s'\cdot v-\mu_s|
+ \ge\min_{s'\ne s}|(s'-s)\cdot v|-|s\cdot v-\mu_s|
+ \ge\gamma^{k/2}-t.
+\end{equation}
+Projecting the eigenvalue equation onto the orthogonal complement of
+$\ket{s}$, we obtain
+\begin{equation}
+ \begin{aligned}
+ (\gamma^{k/2}-t)\|(\Id-\pr{s})U_I\ket{s}\|
+ &\le\|(D_I^0-\mu_s)(\Id-\pr{s})U_I\ket{s}\|\\
+ &=t\|(\Id-\pr{s})VU_I\ket{s}\|\le t.
+ \end{aligned}
+\end{equation}
+Since $t\le\gamma^k$, it follows that
+$\|(\Id-\pr{s})U_I\ket{s}\|\le2\gamma^{k/2}$. By our choice of phase,
+\begin{equation}
+ \|(U_I-\Id)\ket{s}\|^2
+ =2(1-\bra{s}U_I\ket{s})
+ \le 2(1-|\bra{s}U_I\ket{s}|^2)
+ =2\|(\Id-\pr{s})U_I\ket{s}\|^2\le8\gamma^k.
+\end{equation}
+Bounding the operator norm on $\cK_m$ by the Hilbert--Schmidt norm, we conclude that
+\begin{equation}\label{eq:rotation}
+ \|U_I-\Id\|\le\left(\sum_s\|(U_I-\Id)\ket{s}\|^2\right)^{1/2}
+ \le 3\cdot 2^{m/2}\gamma^{k/2}\le 3\gamma^{k/3}.
+\end{equation}
+
+We next show that $U=\prod_I U_I$ diagonalizes $H_n$, where the product
+is over all word intervals. The order is immaterial. Indeed, rotations
+on disjoint intervals commute, while for distinct intersecting intervals
+we have, by \eqref{eq:nonoverlap},
+\begin{equation}
+ (U_I-\Id)(U_{I'}-\Id)=(U_I-\Id)P_IP_{I'}(U_{I'}-\Id)=0.
+\end{equation}
+
+Write $H_{\rm cl}$ for the field and Ising terms and put
+$t_I=\gamma^{|I|}\xi_I$. Since the first and last letters of a word
+are fixed, $U_I$ leaves the two boundary bonds unchanged. Thus,
+\begin{equation}
+ U_I^\dagger(H_{\rm cl}+t_IV_I)U_I=H_{\rm cl}+E_I,
+ \qquad E_I=\sum_s(\mu_s-s\cdot v)\pr{w_m(s)}_I.
+\end{equation}
+In particular, $E_I$ is diagonal, supported in $I$, and
+$\|E_I\|\le t_I\le\gamma^{|I|}$. For $I'\ne I$, $U_{I'}$ commutes
+with both $E_I$ and $V_I$, by disjointness or \eqref{eq:nonoverlap}.
+
+It follows by induction on the cardinality of any collection
+$\mathcal A$ of word intervals that
+\begin{equation}
+ \left(\prod_{I\in\mathcal A}U_I\right)^\dagger
+ H_n\left(\prod_{I\in\mathcal A}U_I\right)
+ =H_{\rm cl}+\sum_{I\in\mathcal A} E_I+\sum_{I\notin\mathcal A}t_IV_I.
+\end{equation}
+Indeed, conjugating by the next rotation replaces its corresponding
+summand $t_IV_I$ by $E_I$ and leaves all the other summands outside
+$H_{\rm cl}$ unchanged. Taking all the word intervals, we obtain
+\begin{equation}
+ U^\dagger H_n U=H_{\rm cl}+\sum_I E_I.
+\end{equation}
+
+To obtain the decomposition of \cite[(1.8)--(1.9)]{DHH}, we
+collect all terms whose intervals are contained in a given connected
+component $B$ of $\mathcal R$ into a single diagonal operator $D_B$.
+There are $|B|-j+1$ intervals of length $j$ in $B$, whence
+\begin{equation}
+ \|D_B\|\le\sum_{x\in B}h_x+\sum_{j=1}^{|B|}(|B|-j+1)\gamma^j
+ \le\frac{|B|}{1-\gamma}.
+\end{equation}
+Of the remaining terms, we keep $h_xZ_x$ for $x\notin\mathcal R$
+separate and group the others according to their intervals $I$ into
+$D_I$. Since $\|D_I\|\le\gamma^{|I|}$, for every $0<c<1$ we have
+\begin{equation}
+ \sup_x\sum_{\substack{I\ni x\\I\not\subseteq\mathcal R}}
+ \gamma^{-c|I|}\|D_I\|\le \sum_{j\ge1}j\gamma^{(1-c)j}.
+\end{equation}
+
+\subsection{Locality of the conjugations}\label{ssec:conjugations}
+We now prove the locality estimate \cite[(1.6)--(1.7)]{DHH}.
+Let $O$ be supported on an interval $S$. Since the rotations commute,
+those indexed by intervals disjoint from $S$ cancel in both
+$UOU^\dagger$ and $U^\dagger OU$. We call a word interval $I$ bad if
+$B_I$ occurs and good otherwise.
+
+Of the intervals meeting $S$, we first take those for which $I\subseteq S$
+or $I$ is bad. Conjugating by the corresponding rotations preserves the
+norm of $O$ and gives an observable supported on the interval
+\begin{equation}
+ S_* = S\cup\bigcup_{\substack{I\cap S\ne\varnothing\\ I\ {\rm bad}}}I,
+ \qquad S_*\setminus S\subseteq\mathcal R.
+\end{equation}
+Let $\mathcal G$ consist of the remaining good intervals meeting $S$
+and extending outside it. In either direction of conjugation, write
+the action of the rotation on $I\in\mathcal G$ as $\mathrm{Id}+\Delta_I$.
+For example,
+\begin{equation}
+ U_I^\dagger O U_I-O=(U_I^\dagger-\Id)O U_I+O(U_I-\Id).
+\end{equation}
+It follows from \eqref{eq:rotation} that in both cases
+\begin{equation}\label{eq:conjugation-diff}
+ \|\Delta_I\|_{\rm op\to op}\le 2\|U_I-\Id\|\le6\gamma^{|I|/3}.
+\end{equation}
+
+Expand $\prod_{I\in\mathcal G}(\mathrm{Id}+\Delta_I)$. The term
+indexed by $\mathcal A\subseteq\mathcal G$ is supported on the interval
+\begin{equation}
+ J=S_*\cup\bigcup_{I\in\mathcal A}I,\qquad
+ |(J\setminus S)\setminus\mathcal R|\le\sum_{I\in\mathcal A}|I|.
+\end{equation}
+Consequently, for $c=1/6$, we obtain from \eqref{eq:conjugation-diff}
+\begin{equation}
+ \gamma^{-c|(J\setminus S)\setminus\mathcal R|}
+ \prod_{I\in\mathcal A}\|\Delta_I\|_{\rm op\to op}
+ \le \prod_{I\in\mathcal A}6\gamma^{(1/3-c)|I|}
+ =\prod_{I\in\mathcal A}6\gamma^{|I|/6}.
+\end{equation}
+
+Grouping terms with the same $J$, we obtain the expansions
+\begin{equation}
+ UOU^\dagger=\sum_{J\supseteq S}O_J,\qquad
+ U^\dagger OU=\sum_{J\supseteq S}O'_J.
+\end{equation}
+Bounding the maximum by the sum and using that at most $2j$
+intervals of length $j$ cross an endpoint of $S$, we find
+\begin{equation}\label{eq:local-sum}
+ \begin{aligned}
+ \sum_{J\supseteq S}\gamma^{-c|(J\setminus S)\setminus\mathcal R|}
+ \max\{\|O_J\|,\|O'_J\|\}
+ &\le 2\|O\|\sum_{\mathcal A\subseteq\mathcal G}
+    \prod_{I\in\mathcal A}6\gamma^{|I|/6}\\
+ &= 2\|O\|\prod_{I\in\mathcal G}(1+6\gamma^{|I|/6})\\
+ &\le 2\|O\|\exp\left(12\sum_{m\ge8}k_m\gamma^{k_m/6}\right).
+ \end{aligned}
+\end{equation}
+All choices are measurable. Since $\gamma\le1/8$,
+\begin{equation}\label{eq:k-sum}
+ \sum_{m\ge8}k_m\gamma^{k_m/6}\le\sum_{m\ge8}k_m2^{-k_m/2}
+ =2^{-21}\sum_{j\ge0}(42+4j)4^{-j}<3\cdot10^{-5}.
+\end{equation}
+Thus the right-hand side of \eqref{eq:local-sum} is at most
+$2.001\|O\|$ uniformly in $S,n,\gamma$. This proves the remaining
+locality assertion.
+
+\subsection{Exponential decay of eigenstate correlations}\label{ssec:decay}
+We could now proceed as in \cite[Corollary~2]{DHH}. The particular
+form of $U$ allows us to obtain the stronger exponential bound
+\eqref{eq:upper} directly. By simplicity, almost surely every eigenvector is of the form
+$U\ket{\sigma}$ up to a phase. Only the rotations corresponding to
+words in $\sigma$ act nontrivially on $\ket{\sigma}$. Since these words
+are disjoint, $U\ket{\sigma}$ is a product over the words and the
+remaining sites. Consequently, the covariance vanishes
+unless one of the words meets both supports.
+
+Suppose such a word occurs on $I$. Since $I$ contains the separating interval, there is
+at most one such word. Setting $\psi=U\ket{\sigma}$ and undoing $U_I$, we obtain
+a product in which no factor meets both supports. Thus,
+$\Cov_{U_I^\dagger\psi}(A,B)=0$. Now for $O=A,B,AB$,
+\begin{equation}
+ \big|\ip{\psi}{O\psi}-\ip{U_I^\dagger\psi}{O U_I^\dagger\psi}\big|
+ \le 2\|O\|\,\|(\Id-U_I^\dagger)\psi\|\le 2\|U_I-\Id\|.
+\end{equation}
+Since $A,B$ are contractions, the product of their expectations changes by
+at most $4\|U_I-\Id\|$. Hence $|\Cov_\psi(A,B)|\le 6\|U_I-\Id\|$. On $B_I$
+we simply use $|\Cov_\psi(A,B)|\le2$.
+
+Fix a site $x$ in the separating interval. Summing over all word intervals
+containing $x$, independently of which words occur in $\sigma$, we obtain almost surely
+\begin{equation}\label{eq:unif-cov}
+ \max_{\psi\in\mathcal E_n}|\Cov_\psi(A,B)|
+ \le \sum_{\substack{m\ge8\\ k_m\ge d}}\ \sum_{\substack{I\ni x\\ |I|=k_m}}
+ \big(2\Id_{B_I}+6\Id_{B_I^c}\|U_I-\Id\|\big).
+\end{equation}
+By \eqref{eq:bad-prob} and \eqref{eq:rotation}, the expectation of each summand is at most
+$(2+6\cdot3)\gamma^{k_m/3}$. At most $k_m$ intervals of length $k_m$ contain $x$. Thus,
+\begin{equation}
+ \EE\max_{\psi\in\mathcal E_n}|\Cov_\psi(A,B)|
+ \le 20\sum_{m\ge8:\,k_m\ge d} k_m\gamma^{k_m/3}
+ \le 20\gamma^{d/6}\sum_{m\ge8} k_m 2^{-k_m/2}
+ \le \gamma^{d/6},
+\end{equation}
+where we used $\gamma\le1/8$ and \eqref{eq:k-sum}.
+This completes the proof of assertion (2) of Theorem~\ref{th:main}.
+
+\enlargethispage{5pt}
+\subsection{Interleaved supports}\label{rmk:interleaved}
+We now explain the role of the hypothesis in \eqref{eq:upper} that
+an interval separates the supports of $A$ and $B$.
+For disjoint supports $S_A,S_B$, let $\mathcal P$ consist of pairs $x<y$
+consecutive in $S_A\cup S_B$ and belonging to different supports. At
+$\lambda=0$ we have
+\begin{equation}\label{eq:interleaved-upper}
+ \EE\max_{\psi\in\mathcal E_n}|\Cov_\psi(A,B)|
+ \le \sum_{(x,y)\in\mathcal P}\gamma^{(y-x)/6}
+\end{equation}
+for contractions $A,B$. Indeed, every word meeting both supports
+contains such a pair. In a given eigenvector, undo the rotations on
+all such words, one at a time. Each tensor factor now meets at most
+one support. Grouping the factors meeting $S_A$ together shows that
+the covariance vanishes for arbitrary $A,B$.
+
+If any of these words is bad, we bound the original covariance by
+two. Otherwise we sum the changes as in Section~\ref{ssec:decay}.
+In place of \eqref{eq:unif-cov}, we obtain
+\begin{equation}
+ \max_{\psi\in\mathcal E_n}|\Cov_\psi(A,B)|
+ \le\sum_{(x,y)\in\mathcal P}\ \sum_{I\supseteq[x,y]}
+ \big(2\Id_{B_I}+6\Id_{B_I^c}\|U_I-\Id\|\big),
+\end{equation}
+where the inner sum is over word intervals. For each $(x,y)$,
+an interval contributing to this sum has length $k_m>y-x$, and
+there are at most $k_m$ choices for its left endpoint. Thus the
+contribution of this pair in expectation is at most
+\begin{equation}
+ 20\sum_{m\ge8:\,k_m>y-x}k_m\gamma^{k_m/3}
+ \le\gamma^{(y-x)/6}\,20\sum_{m\ge8}k_m\gamma^{k_m/6}
+ \le\gamma^{(y-x)/6}.
+\end{equation}
+
+One cannot replace the sum in \eqref{eq:interleaved-upper} by a
+function of $\operatorname{dist}(S_A,S_B)$ tending to zero at infinity,
+uniformly in the cardinalities of the supports.
+
+In fact, the following example works for every fixed $\lambda\in[0,1]$. Fix integers
+$d\ge1$ and $m\ge8$ with $4m-4\ge d$, and set $k=k_m$. Place $M=\lfloor
+n/(k+d)\rfloor$ intervals $I_i$ of length $k$ in the chain starting at
+$b_i=1+(i-1)(k+d)$. Set
+\begin{equation}
+ x_i=b_i+5,\quad y_i=b_i+4m+2,\qquad
+ A_n=\prod_{i=1}^M Z_{x_i},\qquad B_n=\prod_{i=1}^M Z_{y_i}.
+\end{equation}
+Then $y_i-x_i=4m-3$ and $x_{i+1}-y_i=d+13$, so the supports have distance at
+least $d+1$. Writing $\mathcal E_n^{(0)}$ for the neutral eigenbasis when $n$
+is even, we have
+\begin{equation}
+ \lim_{n\to\infty}\EE\max_{\psi\in\mathcal E_n}|\Cov_\psi(A_n,B_n)|
+ =\lim_{\substack{n\to\infty\\ n\ {\rm even}}}
+ \EE\max_{\psi\in\mathcal E_n^{(0)}}|\Cov_\psi(A_n,B_n)|=1.
+\end{equation}
+
+Indeed, fix $0<q<1/8$. In each $I_i$ impose $\xi_{I_i}\ge1/2$ and the field
+event in \eqref{eq:event}. The events are independent and each has probability
+at least $p_q=\tfrac12(q\gamma^k/(4m))^m$. On a successful interval, the sites
+$x_i,y_i$ carry $s_1,-s_m$ in \eqref{eq:word}. By \eqref{eq:signs} and
+\eqref{eq:pq},
+\begin{equation}
+ P_0 Z_{x_i}P_0=P_0 Z_{y_i}P_0=0,\qquad Z_{x_i}Z_{y_i}P_0=-P_0.
+\end{equation}
+Let $\phi$ be a normalized eigenvector corresponding to one of the
+two central levels. By Lemma~\ref{lem:split},
+$\|(\Id-P_0)\phi\|\le2q$. Writing $\phi_0=P_0\phi/\|P_0\phi\|$,
+we have, for $z=x_i,y_i$,
+\begin{equation}
+ \begin{aligned}
+ |\ip{\phi}{Z_z\phi}|
+ &=\big|\tr\big(Z_z(\pr{\phi}-\pr{\phi_0})\big)\big|\\
+ &\le \|\pr{\phi}-\pr{\phi_0}\|_1=2\|(\Id-P_0)\phi\|\le4q,
+ \end{aligned}
+\end{equation}
+where $\|\cdot\|_1$ denotes the trace norm. Since $Z_{x_i}Z_{y_i}$
+acts as $-\Id$ on the range of $P_0$ and preserves its orthogonal
+complement, we obtain
+\begin{equation}
+ \begin{aligned}
+ \Cov_\phi(Z_{x_i},Z_{y_i})
+ &\le-\|P_0\phi\|^2+\|(\Id-P_0)\phi\|^2+(4q)^2\\
+ &=-1+2\|(\Id-P_0)\phi\|^2+(4q)^2\le -1+24q^2.
+ \end{aligned}
+\end{equation}
+
+We now tensor $\phi$ with the alternating configuration $((-1)^x)_{x\notin
+I_i}$ outside the interval. By nonoverlap and alternation, the only word is on
+$I_i$. Each term in \eqref{eq:bridge} requires two words and therefore
+annihilates this vector. The boundary bonds act by scalars, so the vector is an
+eigenvector for every $\lambda$. When $n$ is even it is neutral, since $k$ is
+even and each word is neutral. All the other factors in $A_n,B_n$ act by signs.
+By almost sure simplicity at each fixed $\lambda$, either expected maximum,
+when defined, is at least
+\begin{equation}
+ \big(1-(1-p_q)^M\big)(1-24q^2).
+\end{equation}
+The observables are independent of $q$ and of the disorder. Letting
+$n\to\infty$ and then $q\downarrow0$ gives the lower bound one in both limits.
+The upper bound follows from Cauchy--Schwarz.
+
+\section{Long-distance correlations and the obstruction\texorpdfstring{\\}{ }to
+quasi-local diagonalization at \texorpdfstring{$\lambda>0$}{\unichar{955} >
+0}}\label{sec:proof}
+
+In the proof of \eqref{eq:upper}, the covariance vanished unless a
+single word met both supports. For $\lambda>0$, we will see that
+coupling two distant words by \eqref{eq:bridge} can produce a
+correlation of order one between observables supported on the
+respective words. We use this fact to prove assertion (3) of
+Theorem~\ref{th:main} and Proposition~\ref{prop:obstruction}.
+
+\subsection{A pair of resonant intervals}\label{ssec:two}
+Fix $r\in\mathcal D_m$, $2^{14-3r}\le\lambda\le1$ and $k=k_m$. Take $I_L,I_R$
+of length $k$ starting at $x-9$ and $x+r-9$. Let $F$ be their convex hull in
+the chain. We want to isolate the interaction \eqref{eq:bridge} associated
+with $F$. One could simply prescribe an alternating configuration on
+the complement of $I_L\cup I_R$, thereby preventing any further word
+from occurring. This would suffice for a lower bound on the
+\emph{maximum} of the correlation. To obtain a bound on its
+\emph{average} uniform in the size of the chain, we instead exclude
+only those additional words that can couple directly to one of the
+two prescribed words.
+
+More precisely, let $\mathcal T$ consist of the length-$k$
+subintervals of $[1,n]$ disjoint from $I_L\cup I_R$ whose starts
+differ in absolute value from either selected start by an element of
+$\mathcal D_m$. There are two choices of the selected start and two
+directions, so $|\mathcal T|\le4|\mathcal D_m|=4\cdot2^m$. On the
+$N=n-2k$ remaining spins, put
+\begin{equation}
+ \mathcal F=\bigcap_{I\in\mathcal T}\ker P_I.
+\end{equation}
+Each $P_I$ has rank $2^m2^{N-k}$ on these spins. Consequently,
+\begin{equation}\label{eq:free-exterior}
+ 2^{-N}\dim\mathcal F
+ \ge1-2^{-N}\sum_{I\in\mathcal T}\operatorname{rank} P_I
+ \ge1-4\cdot2^m\,2^{m-k}\ge\tfrac12.
+\end{equation}
+
+For even $n$, we claim that the same fraction $1/2$ is available in
+the neutral sector of the remaining spins. Indeed, as every word is
+neutral, each $P_I$ excludes a fraction
+\begin{equation}
+ \begin{aligned}
+ 2^m\frac{\binom{N-k}{(N-k)/2}}{\binom{N}{N/2}}
+ &=2^{m-k}\prod_{i=0}^{k/2-1}\frac{N-2i}{N-2i-1}\\
+ &\le 2^{m-k}\prod_{i=0}^{k/2-1}\frac{N-2i}{N-2i-2}
+ =2^{m-k}\frac{N}{N-k}\le 2^{m-k+1}.
+ \end{aligned}
+\end{equation}
+For the last inequality, we used $N\ge r-k\ge2k$, since
+$2^m\ge3k$ for $m\ge8$. Summing over $\mathcal T$, we exclude
+at most a fraction $4\cdot2^m\,2^{m-k+1}\le1/2$, as claimed.
+
+Since all the word projections commute with $H_n$, the subspace
+$\cK_m^{\otimes2}\otimes\mathcal F$ is invariant. Consider a term
+of the form \eqref{eq:bridge} with one end equal to $I_L$. If the
+other end intersects $I_R$ but is different from $I_R$, the term
+vanishes by the nonoverlap property. If it is disjoint from $I_R$,
+the term vanishes by the definition of $\mathcal F$. Arguing in the
+same way for $I_R$, we conclude that the restriction of $H_n$ to
+this subspace is
+\begin{align}
+ &G\otimes\Id+\Id\otimes H_{\rm rest},\label{eq:two}\\
+ &G=K(v_L,t_L)\otimes\Id+\Id\otimes K(v_R,t_R)+u\pr{\Omega_m},
+ \qquad u=\lambda\gamma^{k+r}\xi_F.\label{eq:G}
+\end{align}
+Put $T=\gamma^k$ and $q=2^{-12}\gamma^8$. Impose \eqref{eq:event} on both
+words, together with
+\begin{equation}\label{eq:amplitudes}
+ \xi_{I_L}\in[3/4,1],\qquad
+ \xi_{I_R}\in[1/4,3/8],\qquad
+ \xi_F\in[1/2,1].
+\end{equation}
+Conditionally on the $\xi$'s, the two field restrictions are
+independent. It follows from \eqref{eq:event} that the probability
+of the joint event is at least
+\begin{equation}\label{eq:pairprob}
+ \frac14\cdot\frac18\cdot\frac12\left(\frac{qT}{4m}\right)^{2m}
+ =2^{-6}\left(\frac{qT}{4m}\right)^{2m}.
+\end{equation}
+
+We claim that the operator $G$ in \eqref{eq:G} has a normalized
+eigenvector $\phi$ close to $\Omega_m$. The reason for imposing
+different conditions on the first two amplitudes in
+\eqref{eq:amplitudes} is to prevent the cancellation of a noncentral
+eigenvalue of the first matrix in \eqref{eq:G} with one of the
+second. More precisely, set
+\begin{equation}
+ G_0=G-u\pr{\Omega_m},\qquad
+ P=P_L\otimes P_R,\qquad P_*=P_0\otimes P_0,
+\end{equation}
+where $P_L,P_R$ are the projections of Lemma~\ref{lem:split}.
+Applying the lemma to each factor gives
+\begin{equation}\label{eq:P}
+ \begin{aligned}
+ \|P-P_*\|&\le \|(P_L-P_0)\otimes P_R\|+\|P_0\otimes(P_R-P_0)\|\le4q,\\
+ \|G_0P\|&\le\|K(v_L,t_L)P_L\|+\|K(v_R,t_R)P_R\|
+ \le(t_L+t_R)q^D\le2Tq^D.
+ \end{aligned}
+\end{equation}
+
+On the orthogonal complement of the range of $P$, the eigenvalues
+of $G_0$ are sums of two levels, at least one of which is noncentral.
+If both are noncentral, the modulus of the sum is at least
+\begin{equation}
+ (t_L-qT)-(t_R+qT)\ge (3/8-2q)T\ge T/8.
+\end{equation}
+If only one is noncentral, the corresponding lower bound is
+$T/4-qT-Tq^D\ge T/8$.
+
+The four eigenvalues of $G_0$ on the range of $P$ are much
+smaller in absolute value than $u$, as we verify momentarily. We
+therefore replace them by zero and replace $\Omega_m$ in the interaction by its
+normalized projection onto this four-dimensional space. More precisely, setting
+$\Omega=\Omega_m$ and $\omega=P\Omega/\|P\Omega\|$, we compare $G$
+with the operator
+\begin{equation}
+ G_*=(1-P)G_0(1-P)+u\pr{\omega}.
+\end{equation}
+Since $P_*\Omega=\Omega$, it follows from \eqref{eq:P} that
+\begin{equation}
+ \|\pr{\Omega}-\pr{\omega}\|
+ =\sqrt{1-|\ip{\omega}{\Omega}|^2}
+ =\|(\Id-P)\Omega\|\le4q.
+\end{equation}
+Moreover, $P$ commutes with $G_0$, so that
+\begin{equation}
+ G-G_*=PG_0P+u(\pr{\Omega}-\pr{\omega}).
+\end{equation}
+By \eqref{eq:amplitudes}, $\lambda\gamma^rT/2\le u\le\gamma^rT\le T/16$.
+Consequently,
+\begin{equation}\label{eq:pert}
+ \frac{\|G-G_*\|}{u}
+ \le \frac{2Tq^D}{u}+4q
+ \le \frac4\lambda\,2^{-12D}\gamma^{8D-r}+4q\le5q.
+\end{equation}
+Indeed, $r<4D$, so $8D-r\ge8$ and
+$2^{14-12D}\le2^{14-3r}\le\lambda$. Thus
+$\frac4\lambda\,2^{-12D}\gamma^{8D-r}\le 2^{-12}\gamma^8=q$.
+
+On the range of $P$, the eigenvalues of $G_*$ are $0,0,0,u$. On its
+orthogonal complement, they have modulus at least $T/8\ge2u$.
+In particular, $u$ is simple and at distance at least $u$ from the
+remaining spectrum. By \eqref{eq:pert}, $G$ has an eigenvalue $\mu$
+with $|\mu-u|\le5qu$. Let $\phi$ be a corresponding normalized eigenvector.
+Projecting $(G_*-\mu)\phi=(G_*-G)\phi$ onto $\omega^\perp$, we obtain
+\begin{equation}
+ (1-5q)u\|(\Id-\pr{\omega})\phi\|
+ \le\|(G_*-\mu)(\Id-\pr{\omega})\phi\|
+ \le \|G_*-G\|\le5qu.
+\end{equation}
+Choosing the phase of $\phi$ so that $\ip{\omega}{\phi}\ge0$ and
+recalling that $\ip{\Omega}{\omega}=\|P\Omega\|$, we conclude that
+\begin{equation}\label{eq:close}
+ \begin{aligned}
+ \|\phi-\Omega\|&\le\|\phi-\omega\|+\|\omega-\Omega\|\\
+ &\le\sqrt{2}\big(\|(\Id-\pr{\omega})\phi\|+\|(\Id-P)\Omega\|\big)
+ \le\sqrt2\left(\frac{5q}{1-5q}+4q\right)<\frac1{32}.
+ \end{aligned}
+\end{equation}
+
+\subsection{A lower bound for the eigenstate average}\label{ssec:two-site}
+Let $A=J_x$ and $B=J_{x+r}$. Since the two words start at $x-9$
+and $x+r-9$, respectively, these observables act on the pairs
+$(s_2,-s_2)$. The sign vectors $s^1$ and $s^D$ differ only in their
+second coordinate. Thus, by \eqref{eq:pq} and \eqref{eq:J}, on the
+indicated pair we have
+\begin{equation}
+ Jp_1=\frac{\ii}{\sqrt2}(\ket{s^D}-\ket{-s^D})=\ii q_D,\qquad
+ Jq_D=-\frac{\ii}{\sqrt2}(\ket{s^1}+\ket{-s^1})=-\ii p_1.
+\end{equation}
+In particular, $AB\Omega=-\Omega$, while $A\Omega$ and $B\Omega$
+are orthogonal to $\Omega$. By \eqref{eq:close}, replacing $\Omega$
+by $\phi$ changes each of the three expectations by at most
+$2\|\phi-\Omega\|<1/16$. Hence,
+\begin{equation}
+ |\Cov_\phi(A,B)|\ge |\ip{\phi}{AB\phi}|-
+ |\ip{\phi}{A\phi}|\,|\ip{\phi}{B\phi}|
+ \ge1-\frac1{16}-\frac1{16^2}\ge\frac12.
+\end{equation}
+
+By \eqref{eq:two}, tensoring $\phi$ with each element of an
+orthonormal eigenbasis of $H_{\rm rest}$ on $\mathcal F$ gives
+$\dim\mathcal F$ eigenvectors of $H_n$ with the same covariance.
+By simplicity, these eigenvectors belong, up to phases, to
+$\mathcal E_n$ almost surely. Thus, on the event of
+Section~\ref{ssec:two}, we have by \eqref{eq:free-exterior}
+\begin{equation}
+ \frac1{|\mathcal E_n|}\sum_{\psi\in\mathcal E_n}|\Cov_\psi(A,B)|
+ \ge\frac12\frac{\dim\mathcal F}{2^n}
+ \ge\frac12\frac{2^{N-1}}{2^n}=2^{-2k-2}.
+\end{equation}
+For even $n$, we use the neutral sector of the remaining spins.
+Since $2^{-\ell}\binom{\ell}{\ell/2}$ decreases with even $\ell$,
+\begin{equation}
+ \frac1{|\mathcal E_n^{(0)}|}
+ \sum_{\psi\in\mathcal E_n^{(0)}}|\Cov_\psi(A,B)|
+ \ge\frac12\frac{\binom{N}{N/2}}{2\binom{n}{n/2}}
+ \ge\frac14\,2^{N-n}=2^{-2k-2}.
+\end{equation}
+Taking expectations and using \eqref{eq:pairprob}, we obtain in
+either case the lower bound
+\begin{equation}\label{eq:expectationlower}
+ 2^{-2k-2}\,2^{-6}\left(\frac{qT}{4m}\right)^{2m}.
+\end{equation}
+Substituting $q=2^{-12}\gamma^8$ and $T=\gamma^k$, we see that
+the negative logarithm of \eqref{eq:expectationlower} is
+\begin{equation}
+ \begin{aligned}
+ &(2k+8)\log 2+2m\big(12\log 2+\log(4m)+(k+8)|\log\gamma|\big)\\
+ &\qquad\le \tfrac{25}{2}(1+|\log\gamma|)m^2
+ \le 27(1+|\log\gamma|)(\log r)^2,
+ \end{aligned}
+\end{equation}
+where we used $8\le m\le\log_2 r$, $k+8\le25m/4$ and
+$\log(4m)\le m/2$. This proves \eqref{eq:corr} and completes the proof
+of Theorem~\ref{th:main}.
+
+For $0<\lambda<2^{14-3r}$, we may decrease $q$ so that the
+comparison in \eqref{eq:pert} still holds. Indeed, it suffices that
+$4q^{D-1}\le\lambda\gamma^r$, and we have just verified this
+inequality at $\lambda=2^{14-3r}$. Replacing $q$ by
+$q(\lambda 2^{3r-14})^{1/(D-1)}$ therefore gives \eqref{eq:corr}
+with the additional factor $(\lambda 2^{3r-14})^{2m/(D-1)}$ on
+the right, by \eqref{eq:expectationlower}.
+
+A diagonal alternative is $Z_{a_1}Z_{a_2}$ on each word. Its eigenvalues on
+$p_1$ and $q_D$ are $+1$ and $-1$, so the covariance in $\Omega$ is then $+1$.
+
+\subsection{The cost of quasi-local diagonalization}\label{ssec:proof-obstruction}
+We turn to the proof of Proposition~\ref{prop:obstruction}. The lower
+bound \eqref{eq:corr} involves an average over the disorder. To estimate
+the cost of diagonalizing $H_n$, we return to the event on which we
+obtained this bound.
+Set
+\begin{equation}
+ x=10,\qquad r=n-4\lceil\log_2 n\rceil-10,\qquad
+ k=4\lfloor\log_2 r\rfloor+10.
+\end{equation}
+For $n$ sufficiently large, $2^{14-3r}\le\lambda$, $I_L$ starts at
+$1$, and $I_R$ ends at $r+k\le n$. Write $D_n$ for the interval
+strictly between $I_L$ and $I_R$. Since $|D_n|=r-k$, only
+$O(\log n)$ sites lie outside $D_n$.
+
+Let $E_n$ be the event that \eqref{eq:amplitudes} and both field
+restrictions in \eqref{eq:event} hold. By \eqref{eq:pairprob} and
+the estimate following \eqref{eq:expectationlower}, we have,
+with $b=27(1+|\log\gamma|)$,
+\begin{equation}\label{eq:rare}
+ \PP(E_n)\ge e^{-b(\log n)^2},\qquad
+ \max_{\psi\in\mathcal E_n}|\Cov_\psi(J_x,J_{x+r})|\ge\tfrac12
+ \quad\text{almost surely on }E_n.
+\end{equation}
+Here we need only one eigenvector with a large correlation.
+The important point is that $E_n$ imposes no condition on the
+disorder internal to $D_n$.
+
+\pagebreak[3]
+By simplicity, almost surely every eigenvector is of the form
+$U\ket{\sigma}$ up to a phase. As in \cite[Section~20.5]{DHH}, we pass to
+the product state
+$\ket{\sigma}$ and expand the two conjugated observables using
+\eqref{eq:local}. We obtain
+\begin{equation}
+ \begin{aligned}
+ \Cov_{U\ket{\sigma}}(J_x,J_{x+r})
+ &=\Cov_{\ket{\sigma}}(U^\dagger J_xU,U^\dagger J_{x+r}U)\\
+ &=\sum_{\substack{I\supseteq S_x,\ I'\supseteq S_{x+r}\\
+                  I\cap I'\ne\varnothing}}
+   \Cov_{\ket{\sigma}}(A_{x,I},A_{x+r,I'}),
+ \end{aligned}
+\end{equation}
+where we have used that terms with disjoint supports have zero
+covariance in a product state.
+
+For each pair of intervals in the last sum,
+\begin{equation}
+ D_n\subseteq(I\setminus S_x)\cup(I'\setminus S_{x+r}),
+ \qquad
+ \ell_n(D_n)\le\ell_n(I\setminus S_x)+\ell_n(I'\setminus S_{x+r}).
+\end{equation}
+Bounding each covariance by twice the product of the norms and then
+dropping the restriction that the intervals intersect, we find
+\begin{equation}
+ \begin{aligned}
+ &\gamma^{-c\ell_n(D_n)}
+ \big|\Cov_{U\ket{\sigma}}(J_x,J_{x+r})\big|\\
+ &\qquad\le 2\left(\sum_{I\supseteq S_x}
+ \gamma^{-c\ell_n(I\setminus S_x)}\|A_{x,I}\|\right)
+ \left(\sum_{I'\supseteq S_{x+r}}
+ \gamma^{-c\ell_n(I'\setminus S_{x+r})}\|A_{x+r,I'}\|\right)
+ \le 2 C_n^2.
+ \end{aligned}
+\end{equation}
+Taking the maximum over $\sigma$ and using \eqref{eq:rare} gives
+\begin{equation}\label{eq:force}
+ \tfrac12\le 2 C_n^2\gamma^{c\ell_n(D_n)}
+ \quad\text{almost surely on }E_n.
+\end{equation}
+
+We are thus led to compare $\EE[\ell_n(D_n)\mid E_n]$ with
+$\EE\ell_n([1,n])$. The random set $\mathcal R_n\cap D_n$ need
+not be independent of $E_n$, since an interval meeting $D_n$ may
+also meet one of the two words. Consider first the union
+\begin{equation}
+ \mathcal R_n^{\rm int}\defeq
+ \bigcup_{\substack{I\subseteq D_n\\ B_I\ {\rm occurs}}}I.
+\end{equation}
+By the measurability assumption in \eqref{eq:cover}, this union
+depends only on the $h_x$ for $x\in D_n$ and the $\xi_J$ for
+$J\subseteq D_n$. It is therefore independent of $E_n$. In
+particular, although $F$ contains $D_n$, the variable $\xi_F$
+in \eqref{eq:amplitudes} is independent of all these variables.
+
+To estimate the contribution of the remaining intervals, delete
+$h=\lceil A(\log n)^{2/\alpha}\rceil$ sites at each end of $D_n$
+and denote the resulting interval by $Q_n$. Set
+\begin{equation}
+ X_n=\{Q_n\cap(\mathcal R_n\setminus\mathcal R_n^{\rm int})
+ \ne\varnothing\},\qquad Y_n=|Q_n\setminus\mathcal R_n^{\rm int}|.
+\end{equation}
+Every interval meeting $Q_n$ and extending outside $D_n$ has length
+at least $h$. Thus, by \eqref{eq:cover} and \eqref{eq:rare},
+\begin{equation}\label{eq:intrusion}
+ \begin{aligned}
+ \PP(X_n\mid E_n)
+ &\le \frac1{\PP(E_n)}\sum_{\substack{I\cap Q_n\ne\varnothing\\ I\not\subseteq D_n}}
+ \PP(B_I)\le\frac{n^2\gamma^{ch^\alpha}}{\PP(E_n)}\\
+ &\le\exp\left(2\log n+(b-c|\log\gamma| A^\alpha)(\log n)^2\right)
+ \le e^{-(\log n)^2},
+ \end{aligned}
+\end{equation}
+provided $c|\log\gamma|A^\alpha\ge b+3$ and $n$ is sufficiently large.
+
+On $X_n^c$, we have $\ell_n(Q_n)=Y_n$, while always $\ell_n(Q_n)\le Y_n\le n$.
+Using the independence of $Y_n$ and $E_n$, we obtain
+\begin{equation}\label{eq:conditional-mean}
+ \begin{aligned}
+ \EE[\ell_n(D_n)\mid E_n]
+ &\ge \EE[Y_n\mid E_n]-n\PP(X_n\mid E_n)\\
+ &\ge \EE Y_n-ne^{-(\log n)^2}\\
+ &\ge \EE\ell_n([1,n])-|[1,n]\setminus Q_n|-ne^{-(\log n)^2}\\
+ &\ge \EE\ell_n([1,n])-O(h).
+ \end{aligned}
+\end{equation}
+
+Finally, let $0<p<\infty$. By \eqref{eq:force} and Jensen's
+inequality under the conditional law given $E_n$,
+\begin{equation}
+ \begin{aligned}
+ \EE C_n^p
+ &\ge 2^{-p}\PP(E_n)\,\EE\left[
+ \left.\exp\left(\frac{pc|\log\gamma|}{2}\ell_n(D_n)\right)\right|E_n\right]\\
+ &\ge 2^{-p}\PP(E_n)
+ \exp\left(\frac{pc|\log\gamma|}{2}\EE[\ell_n(D_n)\mid E_n]\right).
+ \end{aligned}
+\end{equation}
+Taking logarithms, dividing by $p$ and using \eqref{eq:rare}
+and \eqref{eq:conditional-mean}, we conclude that
+\begin{equation}
+ \begin{aligned}
+ \log\|C_n\|_{L^p}
+ &\ge\frac1p\log\PP(E_n)-\log2+
+       \frac{c|\log\gamma|}{2}\EE[\ell_n(D_n)\mid E_n]\\
+ &\ge\frac{c|\log\gamma|}{2}\EE\ell_n([1,n])
+       -\frac{b}{p}(\log n)^2-O(h).
+ \end{aligned}
+\end{equation}
+Since $\alpha<1$, this proves \eqref{eq:cost} for $0<p<\infty$.
+The case $p=\infty$ follows, e.g.,
+from $\|C_n\|_{L^\infty}\ge\|C_n\|_{L^1}$. For the finitely many smaller
+$n\ge2$ we may increase the implicit constant, since \eqref{eq:local} gives
+$C_n\ge\|J_x\|=1$.
+
+If $C_n\le C$ almost surely, then for $n\ge n_0(c,\alpha,\gamma,\lambda)$,
+uniformly in $C$,
+\begin{equation}
+ \PP\left(\ell_n(Q_n)>\frac{2\log(2C)}{c|\log\gamma|}\right)
+ \le e^{-(\log n)^2}.
+\end{equation}
+Indeed, let $s$ be the displayed threshold. On $E_n\setminus X_n$,
+\eqref{eq:force} gives $Y_n=\ell_n(Q_n)\le\ell_n(D_n)\le s$.
+Thus, by independence and \eqref{eq:intrusion},
+\begin{equation}
+ \PP(\ell_n(Q_n)>s)\le\PP(Y_n>s)=\PP(Y_n>s\mid E_n)\le\PP(X_n\mid E_n).
+\end{equation}
+
+\begin{remark}\label{rmk:conditioning}
+Conditioning on $E_n$ can increase the expected number of covered sites in
+$D_n$ by order $(\log n)^{2/\alpha}$. Let $E_n^-$ be the event that
+$\xi_{I_L}\ge3/4$ and the field restriction in \eqref{eq:event} holds on $I_L$.
+By the upper bound on the conditional densities in
+Section~\ref{ssec:fields},
+\begin{equation}
+ \PP(E_n^-)\le \left(\frac{qT}{2m}\right)^m\le e^{-b_0(\log n)^2}
+\end{equation}
+for some $b_0>0$, since $T=\gamma^{4m+10}$ and $m\sim\log_2 n$.
+Take $L=\lfloor a(\log n)^{2/\alpha}\rfloor$ with
+$0<c|\log\gamma|a^\alpha<b_0$. For large $n$, $k<L<r$, so
+$E_n^-$ is measurable with respect to the disorder in $[1,L]$ and
+\begin{equation}
+ \PP(E_n^-)\le e^{-b_0(\log n)^2}\le\gamma^{cL^\alpha}.
+\end{equation}
+We may therefore take $B_{[1,L]}=E_n^-$ and all other events empty
+in \eqref{eq:cover}. Since $E_n\subseteq E_n^-$, we have
+\begin{equation}
+ \EE|\mathcal R_n|=L\PP(E_n^-)=o(1),\qquad
+ \EE[|D_n\cap\mathcal R_n|\mid E_n]=L-k.
+\end{equation}
+Whether the remainder in \eqref{eq:cost} itself is optimal is a
+separate question.
+\end{remark}
+
+\section{Further properties of the examples}\label{sec:further}
+
+\subsection{Spin memory and magnetization transfer}\label{sec:memory}
+The failure of stretched exponential decay in \eqref{eq:corr}
+is compatible with strong restrictions on the dynamics. We give two
+such estimates, valid for the entire family. The first bounds the
+infinite-temperature autocorrelation of a spin
+from below. The second bounds the net magnetization transferred across
+a cut. Let $\tau_t(O)=e^{\ii t
+H_n}Oe^{-\ii t H_n}$ and $M_b=\sum_{x\le b}Z_x$. For every realization of the
+disorder, $t\in\R$, $1\le x\le n$, and $1\le b<n$, we have
+\begin{align}
+ 2^{-n}\tr(\tau_t(Z_x)Z_x)&\ge1-2\sum_{m\ge8} k_m2^{m-k_m},\label{eq:mem}\\
+ \|\tau_t(M_b)-M_b\|&\le2.\label{eq:cut}
+\end{align}
+To prove \eqref{eq:mem}, set $P_x=\sum_{I\ni x}P_I$, where the sum
+runs over the word intervals containing $x$. By \eqref{eq:nonoverlap},
+$P_x$ is an orthogonal projection. It commutes with both $Z_x$ and $H_n$.
+On the range of $\Id-P_x$, every term that could change the spin at
+$x$ vanishes. In particular, $Z_x(\Id-P_x)$ is conserved. Hence,
+\begin{equation}
+ \begin{aligned}
+ \tr(\tau_t(Z_x)Z_x)
+ &=\tr(\Id-P_x)+\tr(P_x\tau_t(Z_x)Z_xP_x)\\
+ &\ge\tr(\Id-P_x)-\tr P_x=2^n-2\tr P_x,
+ \end{aligned}
+\end{equation}
+since the second trace is real by cyclicity and
+$\|\tau_t(Z_x)Z_x\|=1$. Counting the spin configurations
+with a word on $I$, we obtain
+\begin{equation}
+ 2^{-n}\tr P_x
+ =\sum_{m\ge8}\ \sum_{\substack{I\ni x\\ |I|=k_m}}
+ 2^{-n}2^m2^{n-k_m}\le\sum_{m\ge8}k_m2^{m-k_m},
+\end{equation}
+which proves \eqref{eq:mem}. For a lower bound on the corresponding
+time average in a dipole-conserving chain, see \cite[(4)]{Sala}.
+
+For \eqref{eq:cut}, decompose $\cH_n$ into the common eigenspaces of all
+word projections. On each such space, the spins outside the occurring
+words are conserved. Inside each word, the only variable signs come in
+adjacent opposite pairs. Each pair lying entirely to the left of the
+cut contributes zero to $M_b$. At most one pair is split by the cut.
+If there is no such pair, $M_b$ is conserved on this space. Otherwise
+the split pair occupies $[b,b+1]$, so on this space
+\begin{equation}
+ \|\tau_t(M_b)-M_b\|=\|\tau_t(Z_b)-Z_b\|\le2.
+\end{equation}
+Taking the maximum over the common eigenspaces gives \eqref{eq:cut}.
+
+Counting each up spin as one particle, we see from conservation of
+the total magnetization and \eqref{eq:cut} that the maximal net
+charge transfer across any cut, in the sense of Jiang, Surace, and
+Motrunich \cite[(3)]{JSM}, is at most one.
+
+Thus, persistent local memory and bounded magnetization transfer
+coexist with the failure of stretched exponential clustering. Estimates
+\eqref{eq:mem}--\eqref{eq:cut} concern spin observables.
+As regards energy transport, De Roeck, Giacomin, Huveneers, and
+Pro\'sniak \cite[Theorem~2]{DGHP} ruled out normal heat conduction
+at strong disorder without assuming limited level attraction.
+Indeed, conditionally on the $\xi_I$, \eqref{eq:H} is of the form
+\cite[(2.2)]{DGHP} with $\kappa_x=0$, $2\gamma$ in place of their
+$\gamma$, and $\xi_I W_I$ in place of their $W_I$. Their estimate
+on the heat current for a chain coupled to two baths leaves open
+the possibility of slower energy transport.
+
+\subsection{Interactions with faster decay}\label{sec:rapid}
+To conclude, we describe two variants of the construction which further
+restrict the interactions. First, given any integer $R\ge1$, we can require the
+interactions
+at $\lambda=0$ and $\lambda>0$ to coincide on all intervals of
+length at most $R$. It suffices to omit \eqref{eq:bridge} at those
+lengths. The proof of \eqref{eq:corr} is unchanged as soon as $k+r>R$.
+
+Second, one might wonder whether our construction relies on
+the exponential decay in \eqref{eq:H} being sufficiently slow.
+We show that there is a single family of interactions for which,
+simultaneously for every $p>0$,
+\begin{equation}
+ \lim_{\ell\to\infty}e^{\ell^p}\sup_{\lambda\in[0,1]}\|W_\ell(\lambda)\|=0.
+\end{equation}
+For this family, the right-hand sides of \eqref{eq:exp} and \eqref{eq:corr} are
+replaced, for $s=n$ and $s=r$, respectively, by
+\begin{equation}\label{eq:slower}
+ \exp\!\left[-\exp\!\left(C(\log\log s)^2\right)\right]
+\end{equation}
+for sufficiently large $s$ at fixed parameters, with $\lambda>0$ in the case of
+\eqref{eq:corr}. This still rules out every stretched exponential upper bound,
+since $\exp(C(\log\log s)^2)=o(s^\alpha)$ for each $\alpha>0$. The margin in
+\eqref{eq:corr} now uses $k=4\lfloor\log_2 r\rfloor^2+10$.
+
+\pagebreak[3]
+The idea is to increase the length of a word relative to the
+distance at which two such words interact. More precisely, we keep
+only the words indexed by $m=j^2$, $j\ge12$, and assign to them
+the distances $2^j\le r<2^{j+1}$. These distances exceed $k_m$, and the corresponding sets
+of interaction lengths remain disjoint as $j$ varies. Multiply both interaction
+rules in Section~\ref{ssec:words} at length $\ell>2$ by
+\begin{equation}
+ w_\ell=\exp\!\left[-\exp\!\left((\log\ell)^2\right)\right].
+\end{equation}
+The probability estimate \eqref{eq:event} now uses $T=\gamma^k w_k$,
+where $k=4j^2+10$. For the spacing bound, take $j=\lceil\log_2 n\rceil$.
+For large $n$, $k\le n$, no interaction joining this word to another
+fits in the chain, and $D=2^{j^2-1}\ge n/2$. Thus the proof of
+Section~\ref{ssec:one} applies with the new $T$.
+
+For the correlation bound, take $j=\lfloor\log_2 r\rfloor$. There
+are at most $4\cdot2^j$ intervals to exclude in
+Section~\ref{ssec:two}, so the estimates on the dimension of
+$\mathcal F$ still hold. It remains to check that the coupling, small
+as it is, still dominates the two splittings. On the event
+\eqref{eq:amplitudes}, we have
+\begin{equation}
+ \tfrac12\lambda\gamma^{k+r}w_{k+r}\le u
+ =\lambda\gamma^{k+r}w_{k+r}\xi_F\le\gamma^r T\le T/16.
+\end{equation}
+Moreover,
+\begin{equation}
+ \begin{aligned}
+ \log\frac{T}{u}
+ &\le \log(2/\lambda)+r|\log\gamma|+\log\frac{w_k}{w_{k+r}}\\
+ &\le \log(2/\lambda)+r|\log\gamma|+\exp\big((\log(k+r))^2\big).
+ \end{aligned}
+\end{equation}
+Since $\log(k+r)=j\log2+O(1)$ and $\log D=(j^2-1)\log2$,
+\begin{equation}
+ \frac{\exp\big((\log(k+r))^2\big)}{D}
+ =\exp\big(-j^2\log2\,(1-\log2)+O(j)\big)\longrightarrow0.
+\end{equation}
+It follows that $\log(T/u)=o(D)$ at fixed $\lambda,\gamma$. Hence
+$2Tq^D/u=2\exp(D\log q+o(D))\to0$, and the bound
+$\|G-G_*\|/u\le5q$ in \eqref{eq:pert} holds for large $j$.
+
+In both proofs, we have $|\log T|=k|\log\gamma|+e^{(\log k)^2}$.
+Thus the negative logarithm of the lower bound, including the
+eigenstate fraction when applicable, is at most
+\begin{equation}
+ C\big[k+m\big(1+|\log q|+\log m+k|\log\gamma|+e^{(\log k)^2}\big)\big].
+\end{equation}
+Here $m=j^2$ and $\log k=2\log\log s+O(1)$ for $s=n$ or $s=r$.
+Taking one more logarithm gives an upper bound of
+$4(\log\log s)^2+O(\log\log s)$. This proves \eqref{eq:slower} with
+any fixed $C>4$ for sufficiently large $s$.
+
+The same proof of Proposition~\ref{prop:obstruction} applies with
+$r=n-4\lceil\log_2 n\rceil^2-10$. More precisely, take
+$f_n=\exp(5(\log\log n)^2)$, so that $\PP(E_n)\ge e^{-f_n}$
+for large $n$. For $h=\lceil A f_n^{1/\alpha}\rceil$, the estimate
+\eqref{eq:intrusion} becomes
+\begin{equation}
+ \PP(X_n\mid E_n)\le
+ \exp\big(2\log n+(1-c|\log\gamma|A^\alpha)f_n\big)\le e^{-f_n}
+\end{equation}
+for $A$ sufficiently large. Since $n-|D_n|=O((\log n)^2)$,
+the error in \eqref{eq:cost} is now
+$O(h)=O(\exp((5/\alpha)(\log\log n)^2))=o(n)$.
+
+\begin{samepage}
+All upper bounds in Section~\ref{sec:positive} persist since
+$t_I\le\gamma^{|I|}$. The estimates of Section~\ref{sec:memory}
+apply unchanged. We emphasize that even with this decay the interaction has unbounded
+range. Individual terms still act on arbitrarily many spins.
+\par
+\end{samepage}
+
+\clearpage
+\begin{thebibliography}{SRVKP20}
+
+\bibitem[ABD+21]{ABD}
+D.~A. Abanin, J.~H. Bardarson, G.~De~Tomasi, S.~Gopalakrishnan,
+V.~Khemani, S.~A. Parameswaran, F.~Pollmann, A.~C. Potter,
+M.~Serbyn, and R.~Vasseur, \emph{Distinguishing localization from
+chaos: Challenges in finite-size systems}, Ann. Phys. \textbf{427}
+(2021), 168415, \arx{1911.04501}.
+
+\bibitem[AOP16]{AOP}
+J.~K. Asb\'oth, L.~Oroszl\'any, and A.~P\'alyi, \emph{A Short Course on
+Topological Insulators: Band Structure and Edge States in One and Two
+Dimensions}, Lecture Notes in Physics, vol.~919, Springer, 2016, \arx{1509.02295}.
+
+\bibitem[Bil17]{Bil}
+S.~Bilotta, \emph{Variable-length non-overlapping codes}, IEEE Trans.
+Inform. Theory \textbf{63} (2017), 6530--6537, \arx{1605.03785}.
+
+\bibitem[BFG+26]{BFG}
+D.~S. Borgnia, M.~Faust, A.~V. Gorshkov, J.~K. Jiang, W.~Liu,
+J.~E. Moore, P.~Sala, L.~Shou, and M.~Sonner, \emph{Many-body
+localization in one-dimensional spin chains}, \arx{2612.43760v1}.
+
+\bibitem[CAL24]{CAL}
+J.~Colbois, F.~Alet, and N.~Laflorencie, \emph{Statistics of systemwide
+correlations in the random-field XXZ chain: Importance of rare events in
+the many-body localized phase}, Phys. Rev. B \textbf{110} (2024), 214210,
+\arx{2410.10325}.
+
+\bibitem[DGHP24]{DGHP}
+W.~De Roeck, L.~Giacomin, F.~Huveneers, and O.~Pro\'sniak, \emph{Absence
+of normal heat conduction in strongly disordered interacting quantum
+chains}, \arx{2408.04338v2}.
+
+\bibitem[DH25]{DH}
+W.~De Roeck and A.~Hannani, \emph{Many-body localization and Poisson
+statistics in the Quantum Sun model}, \arx{2506.13511v2}.
+
+\bibitem[DHH26]{DHH}
+W.~De Roeck, A.~Hannani, and F.~Huveneers, \emph{A proof of many-body
+localization from the limited level attraction assumption},
+\arx{2612.37679v1}.
+
+\bibitem[Imb16]{I}
+J.~Z. Imbrie, \emph{On many-body localization for quantum spin chains},
+J. Stat. Phys. \textbf{163} (2016), 998--1048, \arx{1403.7837}.
+
+\bibitem[IM16]{IM}
+J.~Z. Imbrie and R.~Mavi, \emph{Level spacing for non-monotone Anderson
+models}, J. Stat. Phys. \textbf{162} (2016), 1451--1484,
+\arx{1506.06692}.
+
+\bibitem[JSM26]{JSM}
+J.~K. Jiang, F.~M. Surace, and O.~I. Motrunich, \emph{Charge transport
+capacity as a probe of resonances in models of many-body localization},
+Phys. Rev. B \textbf{114} (2026), 194203, \arx{2604.18710v2}.
+
+\bibitem[KHN20]{KHN}
+V.~Khemani, M.~Hermele, and R.~Nandkishore, \emph{Localization from
+Hilbert space shattering: From theory to physical realizations}, Phys.
+Rev. B \textbf{101} (2020), 174204, \arx{1910.01137}.
+
+\bibitem[LCA25]{LCA}
+N.~Laflorencie, J.~Colbois, and F.~Alet, \emph{Cat states carrying
+long-range correlations in the many-body localized phase}, Phys. Rev. B
+\textbf{112} (2025), 224207, \arx{2504.10566}.
+
+\bibitem[MCKLH22]{MCKLH}
+A.~Morningstar, L.~Colmenarez, V.~Khemani, D.~J. Luitz, and D.~A. Huse,
+\emph{Avalanches and many-body resonances in many-body localized systems},
+Phys. Rev. B \textbf{105} (2022), 174205, \arx{2107.05642}.
+
+\bibitem[MM22]{MM}
+S.~Moudgalya and O.~I. Motrunich, \emph{Hilbert space fragmentation and
+commutant algebras}, Phys. Rev. X \textbf{12} (2022), 011050,
+\arx{2108.10324}.
+
+\bibitem[Ros]{Ros}
+M.~Rosenzweig, \emph{Small level spacings and long-distance correlations
+in disordered spin chains of fixed finite range}, in preparation.
+
+\bibitem[SRVKP20]{Sala}
+P.~Sala, T.~Rakovszky, R.~Verresen, M.~Knap, and F.~Pollmann,
+\emph{Ergodicity breaking arising from Hilbert space fragmentation in
+dipole-conserving Hamiltonians}, Phys. Rev. X \textbf{10} (2020), 011047,
+\arx{1904.04266}.
+
+\bibitem[Thu01]{Thu}
+J.~L. Thunder, \emph{Decomposable form inequalities}, Annals of Mathematics (2)
+\textbf{153} (2001), 767--804, \arx{math/0105267}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,777 @@
+[
+ {
+  "name": "SpinCorrelations.main_theorem",
+  "file": "SpinCorrelations/Frozen/J/Main_theorem.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.hamiltonian_isHermitian",
+  "file": "SpinCorrelations/Frozen/A1/Hamiltonian_isHermitian.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.map_field",
+  "file": "SpinCorrelations/Frozen/A1/Map_field.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.map_amplitude",
+  "file": "SpinCorrelations/Frozen/A1/Map_amplitude.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.iIndepFun_disorder",
+  "file": "SpinCorrelations/Frozen/A1/IIndepFun_disorder.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.measurable_hamiltonian",
+  "file": "SpinCorrelations/Frozen/A1/Measurable_hamiltonian.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.supportedIn_place",
+  "file": "SpinCorrelations/Frozen/A1/SupportedIn_place.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.placeAt_conjTranspose",
+  "file": "SpinCorrelations/Frozen/A1/PlaceAt_conjTranspose.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.Interval.card_sites",
+  "file": "SpinCorrelations/Frozen/A1/Interval_card_sites.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.exists_isEigenbasis",
+  "file": "SpinCorrelations/Frozen/A1/Exists_isEigenbasis.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.hamiltonian_preservesMagnetization",
+  "file": "SpinCorrelations/Frozen/A1/Hamiltonian_preservesMagnetization.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.totalZ_mulVec_eq_zero_iff",
+  "file": "SpinCorrelations/Frozen/A1/TotalZ_mulVec_eq_zero_iff.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.card_neutralConfig",
+  "file": "SpinCorrelations/Frozen/A1/Card_neutralConfig.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.nonempty_neutralConfig",
+  "file": "SpinCorrelations/Frozen/A1/Nonempty_neutralConfig.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.exists_isNeutralEigenbasis",
+  "file": "SpinCorrelations/Frozen/A1/Exists_isNeutralEigenbasis.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.wordList_pair",
+  "file": "SpinCorrelations/Frozen/A1/WordList_pair.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.wordLen_inj",
+  "file": "SpinCorrelations/Frozen/A1/WordLen_inj.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.bridgeDist_unique",
+  "file": "SpinCorrelations/Frozen/A1/BridgeDist_unique.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.wordLen_le_two_pow",
+  "file": "SpinCorrelations/Frozen/A1/WordLen_le_two_pow.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_wellFormed",
+  "file": "SpinCorrelations/Frozen/A1/MainW_wellFormed.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_family",
+  "file": "SpinCorrelations/Frozen/A2/MainW_family.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_unbounded_range",
+  "file": "SpinCorrelations/Frozen/B2/MainW_unbounded_range.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.ae_hasSimpleSpectrum",
+  "file": "SpinCorrelations/Frozen/A2/Ae_hasSimpleSpectrum.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_ae_simple",
+  "file": "SpinCorrelations/Frozen/A2/MainW_ae_simple.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.gap_eq_iInf",
+  "file": "SpinCorrelations/Frozen/A1/Gap_eq_iInf.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.measurable_gap_hamiltonian",
+  "file": "SpinCorrelations/Frozen/A1/Measurable_gap_hamiltonian.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.measurable_gap_neutralPart",
+  "file": "SpinCorrelations/Frozen/A1/Measurable_gap_neutralPart.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_small_gap",
+  "file": "SpinCorrelations/Frozen/A2/MainW_small_gap.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_small_gap_neutral",
+  "file": "SpinCorrelations/Frozen/A2/MainW_small_gap_neutral.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.measurableSet_hasCloseLevels",
+  "file": "SpinCorrelations/Frozen/A2/MeasurableSet_hasCloseLevels.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_small_gap_sector",
+  "file": "SpinCorrelations/Frozen/A2/MainW_small_gap_sector.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_finer_spacing",
+  "file": "SpinCorrelations/Frozen/A2/MainW_finer_spacing.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.finer_spacing_admissible",
+  "file": "SpinCorrelations/Frozen/A2/Finer_spacing_admissible.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.place_hamiltonianOn",
+  "file": "SpinCorrelations/Frozen/A1/Place_hamiltonianOn.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.map_hamiltonianOn",
+  "file": "SpinCorrelations/Frozen/A2/Map_hamiltonianOn.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.identDistrib_spectrum",
+  "file": "SpinCorrelations/Frozen/A2/IdentDistrib_spectrum.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.lla_iff",
+  "file": "SpinCorrelations/Frozen/A1/Lla_iff.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_lla_fails_at_scale",
+  "file": "SpinCorrelations/Frozen/A2/MainW_lla_fails_at_scale.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_not_lla_bound",
+  "file": "SpinCorrelations/Frozen/A2/MainW_not_lla_bound.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_not_lla",
+  "file": "SpinCorrelations/Frozen/A2/MainW_not_lla.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_not_lla_bound_neutral",
+  "file": "SpinCorrelations/Frozen/A2/MainW_not_lla_bound_neutral.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_not_quasiPolynomial",
+  "file": "SpinCorrelations/Frozen/A2/MainW_not_quasiPolynomial.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.single_scale_compatible",
+  "file": "SpinCorrelations/Frozen/A2/Single_scale_compatible.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.mainW_quasilocal_diagonalization",
+  "file": "SpinCorrelations/Frozen/B1/MainW_quasilocal_diagonalization.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.Interval.first_add_len_le",
+  "file": "SpinCorrelations/Definitions.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.wordList_length",
+  "file": "SpinCorrelations/Definitions.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.eight_le_log",
+  "file": "SpinCorrelations/Frozen/A1/Eight_le_log.lean",
+  "challenge": "MainTheorem"
+ },
+ {
+  "name": "SpinCorrelations.opJ_plus_minus",
+  "file": "SpinCorrelations/Frozen/A1/OpJ_plus_minus.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.opJ_minus_plus",
+  "file": "SpinCorrelations/Frozen/A1/OpJ_minus_plus.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.opJ_equal",
+  "file": "SpinCorrelations/Frozen/A1/OpJ_equal.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.opJ_properties",
+  "file": "SpinCorrelations/Frozen/A2/OpJ_properties.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_cov_decay",
+  "file": "SpinCorrelations/Frozen/B1/MainW_cov_decay.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_cov_decay_neutral",
+  "file": "SpinCorrelations/Frozen/B1/MainW_cov_decay_neutral.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.exists_correlation_margin",
+  "file": "SpinCorrelations/Frozen/C1/Exists_correlation_margin.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_correlation",
+  "file": "SpinCorrelations/Frozen/C1/Correlations.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.lam_window_iff",
+  "file": "SpinCorrelations/Frozen/C1/Lam_window_iff.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_correlation_small_lam",
+  "file": "SpinCorrelations/Frozen/C1/Correlations.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_resonant_fraction",
+  "file": "SpinCorrelations/Frozen/C1/Correlations.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.tendsto_rpow_mul_exp_neg_log_sq",
+  "file": "SpinCorrelations/Frozen/A2/Tendsto_rpow_mul_exp_neg_log_sq.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_exceeds_stretched",
+  "file": "SpinCorrelations/Frozen/C1/Correlations.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_exceeds_stretched_neutral",
+  "file": "SpinCorrelations/Frozen/C1/Correlations.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_not_stretched_clustering",
+  "file": "SpinCorrelations/Frozen/C1/MainW_not_stretched_clustering.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_interleaved_upper",
+  "file": "SpinCorrelations/Frozen/B2/MainW_interleaved_upper.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_no_distance_bound",
+  "file": "SpinCorrelations/Frozen/B2/MainW_no_distance_bound.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.example_geometry",
+  "file": "SpinCorrelations/Frozen/B2/Example_geometry.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_example_limit",
+  "file": "SpinCorrelations/Frozen/B2/MainW_example_limit.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.mainW_example_limit_neutral",
+  "file": "SpinCorrelations/Frozen/B2/MainW_example_limit_neutral.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.wordZZ_covariance",
+  "file": "SpinCorrelations/Frozen/C1/WordZZ_covariance.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.exampleSite_lt",
+  "file": "SpinCorrelations/Definitions.lean",
+  "challenge": "Correlations"
+ },
+ {
+  "name": "SpinCorrelations.main_theorem_printed",
+  "file": "SpinCorrelations/Frozen/J/Main_theorem_printed.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.summable_mul_rpow_one_sub",
+  "file": "SpinCorrelations/Frozen/B1/Summable_mul_rpow_one_sub.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.diagonalStructureOn_singleton",
+  "file": "SpinCorrelations/Frozen/B1/DiagonalStructureOn_singleton.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.DiagonalStructureOn.diagonalStructure",
+  "file": "SpinCorrelations/Frozen/B1/DiagonalStructureOn_diagonalStructure.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.CoverCondition.iIndepSet_of_disjoint",
+  "file": "SpinCorrelations/Frozen/B1/CoverCondition_iIndepSet_of_disjoint.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_quasilocal_diagonalization_sharp",
+  "file": "SpinCorrelations/Frozen/B1/MainW_quasilocal_diagonalization_sharp.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_dhhConclusions",
+  "file": "SpinCorrelations/Frozen/B1/MainW_dhhConclusions.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.prob_mem_coveredSites_badEvent",
+  "file": "SpinCorrelations/Frozen/B1/Prob_mem_coveredSites_badEvent.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.integrable_uncovered",
+  "file": "SpinCorrelations/Frozen/C1/Integrable_uncovered.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.ofReal_exp_le_iff_le_log",
+  "file": "SpinCorrelations/Frozen/C1/OfReal_exp_le_iff_le_log.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_obstruction",
+  "file": "SpinCorrelations/Frozen/C1/MainW_obstruction.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.exists_obstruction_data",
+  "file": "SpinCorrelations/Frozen/C1/Exists_obstruction_data.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.prob_covered_le",
+  "file": "SpinCorrelations/Frozen/C1/Prob_covered_le.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.tendsto_coverSeries",
+  "file": "SpinCorrelations/Frozen/C1/Tendsto_coverSeries.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mean_uncovered_ge",
+  "file": "SpinCorrelations/Frozen/C1/Mean_uncovered_ge.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_moments_grow",
+  "file": "SpinCorrelations/Frozen/C1/MainW_moments_grow.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_no_uniform_locality",
+  "file": "SpinCorrelations/Frozen/C1/MainW_no_uniform_locality.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_not_dhh",
+  "file": "SpinCorrelations/Frozen/C1/MainW_not_dhh.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_not_dhhConclusions",
+  "file": "SpinCorrelations/Frozen/C1/MainW_not_dhhConclusions.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.sureCover",
+  "file": "SpinCorrelations/Frozen/C1/SureCover.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.sureCover_locality",
+  "file": "SpinCorrelations/Frozen/C1/SureCover_locality.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.norm_conjugated_hamiltonian_le",
+  "file": "SpinCorrelations/Frozen/C1/Norm_conjugated_hamiltonian_le.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.obstructionDist_add_le",
+  "file": "SpinCorrelations/Frozen/C1/ObstructionDist_add_le.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.mainW_bounded_constant",
+  "file": "SpinCorrelations/Frozen/C1/MainW_bounded_constant.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.conditioning_remark",
+  "file": "SpinCorrelations/Frozen/C1/Conditioning_remark.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.fastW_obstruction",
+  "file": "SpinCorrelations/Frozen/C3/FastW_obstruction.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.fastW_obstruction_error",
+  "file": "SpinCorrelations/Frozen/C3/FastW_obstruction_error.lean",
+  "challenge": "Diagonalization"
+ },
+ {
+  "name": "SpinCorrelations.free_conserved",
+  "file": "SpinCorrelations/Frozen/A2/Free_conserved.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.free_eigenvectors",
+  "file": "SpinCorrelations/Frozen/A2/Free_eigenvectors.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.superposition_cov",
+  "file": "SpinCorrelations/Frozen/A2/Superposition_cov.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.superposition_perturbation",
+  "file": "SpinCorrelations/Frozen/A2/Superposition_perturbation.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.free_gap_le",
+  "file": "SpinCorrelations/Frozen/A2/Free_gap_le.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.diagonal_pair_bound",
+  "file": "SpinCorrelations/Frozen/A2/Diagonal_pair_bound.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.diagonal_lla",
+  "file": "SpinCorrelations/Frozen/A2/Diagonal_lla.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.signSeq_bijOn",
+  "file": "SpinCorrelations/Frozen/A1/SignSeq_bijOn.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.signSeq_first_last",
+  "file": "SpinCorrelations/Frozen/A1/SignSeq_first_last.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.projP0_isProjection",
+  "file": "SpinCorrelations/Frozen/A1/ProjP0_isProjection.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.existsUnique_isSpectralProjection",
+  "file": "SpinCorrelations/Frozen/A2/ExistsUnique_isSpectralProjection.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.doublet",
+  "file": "SpinCorrelations/Frozen/A2/Doublet.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.measurable_spacings",
+  "file": "SpinCorrelations/Frozen/C2/Measurable_spacings.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.exists_isAdmissibleLaw",
+  "file": "SpinCorrelations/Frozen/C2/Exists_isAdmissibleLaw.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.smallSpacing_exponent",
+  "file": "SpinCorrelations/Frozen/C2/SmallSpacing_exponent.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.opK_central_levels",
+  "file": "SpinCorrelations/Frozen/C2/OpK_central_levels.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.centralSpacing_exponent",
+  "file": "SpinCorrelations/Frozen/C2/CentralSpacing_exponent.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.formProduct_two",
+  "file": "SpinCorrelations/Frozen/C2/FormProduct_two.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.exponentIntegral_two",
+  "file": "SpinCorrelations/Frozen/C2/ExponentIntegral_two.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.formProduct_two_sublevel",
+  "file": "SpinCorrelations/Frozen/C2/FormProduct_two_sublevel.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.deltaPhi_bound",
+  "file": "SpinCorrelations/Frozen/A2/DeltaPhi_bound.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.wordProjAt_commute",
+  "file": "SpinCorrelations/Frozen/A2/WordProjAt_commute.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.mem_neutralWordSpace",
+  "file": "SpinCorrelations/Frozen/A2/Mem_neutralWordSpace.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.neutralWordSpace_decomposition",
+  "file": "SpinCorrelations/Frozen/A2/NeutralWordSpace_decomposition.lean",
+  "challenge": "LevelSpacing"
+ },
+ {
+  "name": "SpinCorrelations.mainW_memory",
+  "file": "SpinCorrelations/Frozen/B2/MainW_memory.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.memory_bound_pos",
+  "file": "SpinCorrelations/Frozen/B2/Memory_bound_pos.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.mainW_memory_persists",
+  "file": "SpinCorrelations/Frozen/B2/MainW_memory_persists.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.mainW_cut",
+  "file": "SpinCorrelations/Frozen/B2/MainW_cut.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.mainW_charge_transfer",
+  "file": "SpinCorrelations/Frozen/B2/MainW_charge_transfer.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.agreeW_wellFormed",
+  "file": "SpinCorrelations/Frozen/A1/AgreeW_wellFormed.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.agreeW_family",
+  "file": "SpinCorrelations/Frozen/C3/AgreeW_family.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.agreeW_eq_of_le",
+  "file": "SpinCorrelations/Frozen/A1/AgreeW_eq_of_le.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.agreeW_eq_of_lt",
+  "file": "SpinCorrelations/Frozen/A1/AgreeW_eq_of_lt.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.agreeW_place_eq",
+  "file": "SpinCorrelations/Frozen/C3/AgreeW_place_eq.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.agreeW_correlation",
+  "file": "SpinCorrelations/Frozen/C3/Correlations.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.agreeW_exceeds_stretched",
+  "file": "SpinCorrelations/Frozen/C3/Correlations.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.wordLen_sq_le_two_pow",
+  "file": "SpinCorrelations/Frozen/A1/WordLen_sq_le_two_pow.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastDist_unique",
+  "file": "SpinCorrelations/Frozen/A1/FastDist_unique.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_wellFormed",
+  "file": "SpinCorrelations/Frozen/A1/FastW_wellFormed.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_family",
+  "file": "SpinCorrelations/Frozen/C3/FastW_family.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_decay",
+  "file": "SpinCorrelations/Frozen/C3/FastW_decay.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_unbounded_range",
+  "file": "SpinCorrelations/Frozen/B2/FastW_unbounded_range.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_ae_simple",
+  "file": "SpinCorrelations/Frozen/C3/FastW_ae_simple.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_small_gap",
+  "file": "SpinCorrelations/Frozen/C3/FastW_small_gap.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_no_stretched_spacing",
+  "file": "SpinCorrelations/Frozen/C3/FastW_no_stretched_spacing.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_correlation",
+  "file": "SpinCorrelations/Frozen/C3/Correlations.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_exceeds_stretched",
+  "file": "SpinCorrelations/Frozen/C3/Correlations.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.tendsto_exp_loglog_sq_div_rpow",
+  "file": "SpinCorrelations/Frozen/C3/Tendsto_exp_loglog_sq_div_rpow.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_quasilocal_diagonalization_sharp",
+  "file": "SpinCorrelations/Frozen/B1/FastW_quasilocal_diagonalization_sharp.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_quasilocal_diagonalization",
+  "file": "SpinCorrelations/Frozen/B1/FastW_quasilocal_diagonalization.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_quasilocal_diagonalization_cover",
+  "file": "SpinCorrelations/Frozen/B1/FastW_quasilocal_diagonalization_cover.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_cov_decay",
+  "file": "SpinCorrelations/Frozen/B1/FastW_cov_decay.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_cov_decay_neutral",
+  "file": "SpinCorrelations/Frozen/B1/FastW_cov_decay_neutral.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_interleaved_upper",
+  "file": "SpinCorrelations/Frozen/B2/FastW_interleaved_upper.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_memory",
+  "file": "SpinCorrelations/Frozen/B2/FastW_memory.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_memory_persists",
+  "file": "SpinCorrelations/Frozen/B2/FastW_memory_persists.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_cut",
+  "file": "SpinCorrelations/Frozen/B2/FastW_cut.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.fastW_charge_transfer",
+  "file": "SpinCorrelations/Frozen/B2/FastW_charge_transfer.lean",
+  "challenge": "MemoryAndVariants"
+ },
+ {
+  "name": "SpinCorrelations.one_le_log_sq",
+  "file": "SpinCorrelations/Frozen/C3/One_le_log_sq.lean",
+  "challenge": "MemoryAndVariants"
+ }
+]

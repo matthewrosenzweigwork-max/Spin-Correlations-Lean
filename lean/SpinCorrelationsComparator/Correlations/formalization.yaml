@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Failure of stretched exponential decay of eigenstate correlations in random spin chains"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of the results on correlations in the paper "Limited
+    level attraction and eigenstate correlations in random spin chains" by M. Rosenzweig. The paper studies
+    chains of n spins 1/2 in independent uniform random fields, with random interactions on all intervals of the
+    chain, of size at most gamma to the power of the length, 0 < gamma <= 1/8. The paper constructs an explicit
+    family of interactions W(lambda), 0 <= lambda <= 1, affine in lambda. At lambda = 0, for observables of norm
+    at most one on opposite sides of an interval of d sites, the expected maximum of the covariance over all
+    eigenstates is at most gamma^(d/6). For fixed lambda > 0 and a fixed two-site observable, the average over
+    all eigenstates and the disorder is at least exp(-27(1+|log gamma|)(log r)^2) at every sufficiently large
+    distance r, also in the sector of zero magnetization. This exceeds every stretched exponential bound. The
+    configuration also contains the version for very small lambda, the event on which the correlation is of
+    order one and the fraction of eigenstates on it, an upper bound for interleaved supports, and an example
+    which shows that this bound cannot be replaced by a function of the distance that tends to zero: at a fixed
+    distance the expected maximal covariance tends to one.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math-ph", "math.SP", "math.PR", "quant-ph"]
+  msc2020: ["82B44", "82B10", "47B80", "81Q10"]
+
+sources:
+  - title: "Limited level attraction and eigenstate correlations in random spin chains"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    location: "Hexagon 2612.11597, version 1; paper/pdf/2612.11597v1.pdf and paper/tex/Spin_Correlations_20261229_1437_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to the TeX file, which is the published source of version 1. The title page says that the
+      author directed the work and that OpenAI's Astra-6.3 wrote the paper. The readings of the text and the
+      differences between the formal and the printed proofs are listed in docs/ERRATA-AND-DEVIATIONS.md.
+    license: "HEX NOAI 1.0 on Hexagon (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), with an additional permission for the Palomar registry, see paper/README.md; not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+
+
+status:
+  scope: >-
+    Complete for the 22 theorems of this configuration that the metadata lists. The count of open proofs refers
+    to the library and the Solution; in the Challenge every proof is replaced by `sorry` on purpose.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SpinCorrelations.opJ_plus_minus"
+      file: "lean/SpinCorrelations/Frozen/A1/OpJ_plus_minus.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.opJ_minus_plus"
+      file: "lean/SpinCorrelations/Frozen/A1/OpJ_minus_plus.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.opJ_equal"
+      file: "lean/SpinCorrelations/Frozen/A1/OpJ_equal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.opJ_properties"
+      file: "lean/SpinCorrelations/Frozen/A2/OpJ_properties.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_cov_decay"
+      file: "lean/SpinCorrelations/Frozen/B1/MainW_cov_decay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_cov_decay_neutral"
+      file: "lean/SpinCorrelations/Frozen/B1/MainW_cov_decay_neutral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.exists_correlation_margin"
+      file: "lean/SpinCorrelations/Frozen/C1/Exists_correlation_margin.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_correlation"
+      file: "lean/SpinCorrelations/Frozen/C1/Correlations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.lam_window_iff"
+      file: "lean/SpinCorrelations/Frozen/C1/Lam_window_iff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_correlation_small_lam"
+      file: "lean/SpinCorrelations/Frozen/C1/Correlations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_resonant_fraction"
+      file: "lean/SpinCorrelations/Frozen/C1/Correlations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.tendsto_rpow_mul_exp_neg_log_sq"
+      file: "lean/SpinCorrelations/Frozen/A2/Tendsto_rpow_mul_exp_neg_log_sq.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_exceeds_stretched"
+      file: "lean/SpinCorrelations/Frozen/C1/Correlations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_exceeds_stretched_neutral"
+      file: "lean/SpinCorrelations/Frozen/C1/Correlations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_not_stretched_clustering"
+      file: "lean/SpinCorrelations/Frozen/C1/MainW_not_stretched_clustering.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_interleaved_upper"
+      file: "lean/SpinCorrelations/Frozen/B2/MainW_interleaved_upper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_no_distance_bound"
+      file: "lean/SpinCorrelations/Frozen/B2/MainW_no_distance_bound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.example_geometry"
+      file: "lean/SpinCorrelations/Frozen/B2/Example_geometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_example_limit"
+      file: "lean/SpinCorrelations/Frozen/B2/MainW_example_limit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.mainW_example_limit_neutral"
+      file: "lean/SpinCorrelations/Frozen/B2/MainW_example_limit_neutral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.wordZZ_covariance"
+      file: "lean/SpinCorrelations/Frozen/C1/WordZZ_covariance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpinCorrelations.exampleSite_lt"
+      file: "lean/SpinCorrelations/Definitions.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SpinCorrelationsComparator/Correlations/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements and definitions were
+        compared with the paper by agents that had not written them, and approved by the author before the main proofs
+        were written. Each proof was reviewed by an agent that had not written it.
+      cost:
+        spend_usd: "not separately tracked"
+  notes: >-
+    The Lean code and the documentation were written by the listed model. The paper was written by OpenAI's Astra-6.3
+    under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. No false statement was found and no result was changed or weakened.
+    Readings of the text that leave a choice open are listed there with reasons, for example that the bounds
+    hold for every choice of an eigenbasis, with measurability as part of the claim. Some proofs take a slightly
+    different route.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "SpinCorrelations"
+  correspondence_table: "docs/COVERAGE.md"
+  statements:
+    - source: "Section 1.1, lines 213"
+      lean: "SpinCorrelations.opJ_plus_minus"
+      module: "SpinCorrelations.Frozen.A1.OpJ_plus_minus"
+      status: "proved"
+    - source: "Section 1.1, lines 213"
+      lean: "SpinCorrelations.opJ_minus_plus"
+      module: "SpinCorrelations.Frozen.A1.OpJ_minus_plus"
+      status: "proved"
+    - source: "Section 1.1, lines 214"
+      lean: "SpinCorrelations.opJ_equal"
+      module: "SpinCorrelations.Frozen.A1.OpJ_equal"
+      status: "proved"
+    - source: "Section 1.1, lines 218-219"
+      lean: "SpinCorrelations.opJ_properties"
+      module: "SpinCorrelations.Frozen.A2.OpJ_properties"
+      status: "proved"
+    - source: "Theorem 1.1, lines 238-242, 251-252"
+      lean: "SpinCorrelations.mainW_cov_decay"
+      module: "SpinCorrelations.Frozen.B1.MainW_cov_decay"
+      status: "proved"
+    - source: "Theorem 1.1, lines 238-242, 251-255"
+      lean: "SpinCorrelations.mainW_cov_decay_neutral"
+      module: "SpinCorrelations.Frozen.B1.MainW_cov_decay_neutral"
+      status: "proved"
+    - source: "Theorem 1.1, lines 243-245"
+      lean: "SpinCorrelations.exists_correlation_margin"
+      module: "SpinCorrelations.Frozen.C1.Exists_correlation_margin"
+      status: "proved"
+    - source: "Theorem 1.1, lines 243-255"
+      lean: "SpinCorrelations.mainW_correlation"
+      module: "SpinCorrelations.Frozen.C1.Correlations"
+      status: "proved"
+    - source: "Section 1.1, lines 270-273"
+      lean: "SpinCorrelations.lam_window_iff"
+      module: "SpinCorrelations.Frozen.C1.Lam_window_iff"
+      status: "proved"
+    - source: "Section 4.2, lines 1482-1488"
+      lean: "SpinCorrelations.mainW_correlation_small_lam"
+      module: "SpinCorrelations.Frozen.C1.Correlations"
+      status: "proved"
+    - source: "Section 1.1, lines 285-287"
+      lean: "SpinCorrelations.mainW_resonant_fraction"
+      module: "SpinCorrelations.Frozen.C1.Correlations"
+      status: "proved"
+    - source: "Section 1.1, lines 287-288, 330-333"
+      lean: "SpinCorrelations.tendsto_rpow_mul_exp_neg_log_sq"
+      module: "SpinCorrelations.Frozen.A2.Tendsto_rpow_mul_exp_neg_log_sq"
+      status: "proved"
+    - source: "Section 1.1, lines 270-277"
+      lean: "SpinCorrelations.mainW_exceeds_stretched"
+      module: "SpinCorrelations.Frozen.C1.Correlations"
+      status: "proved"
+    - source: "Abstract, lines 74-77"
+      lean: "SpinCorrelations.mainW_exceeds_stretched_neutral"
+      module: "SpinCorrelations.Frozen.C1.Correlations"
+      status: "proved"
+    - source: "Section 1.1, lines 273-277"
+      lean: "SpinCorrelations.mainW_not_stretched_clustering"
+      module: "SpinCorrelations.Frozen.C1.MainW_not_stretched_clustering"
+      status: "proved"
+    - source: "Section 3.4, lines 1164-1177"
+      lean: "SpinCorrelations.mainW_interleaved_upper"
+      module: "SpinCorrelations.Frozen.B2.MainW_interleaved_upper"
+      status: "proved"
+    - source: "Section 3.4, lines 1197-1199"
+      lean: "SpinCorrelations.mainW_no_distance_bound"
+      module: "SpinCorrelations.Frozen.B2.MainW_no_distance_bound"
+      status: "proved"
+    - source: "Section 3.4, lines 1202-1210"
+      lean: "SpinCorrelations.example_geometry"
+      module: "SpinCorrelations.Frozen.B2.Example_geometry"
+      status: "proved"
+    - source: "Section 3.4, lines 1201-1216"
+      lean: "SpinCorrelations.mainW_example_limit"
+      module: "SpinCorrelations.Frozen.B2.MainW_example_limit"
+      status: "proved"
+    - source: "Section 3.4, lines 1201-1216"
+      lean: "SpinCorrelations.mainW_example_limit_neutral"
+      module: "SpinCorrelations.Frozen.B2.MainW_example_limit_neutral"
+      status: "proved"
+    - source: "Section 4.2, lines 1490-1491"
+      lean: "SpinCorrelations.wordZZ_covariance"
+      module: "SpinCorrelations.Frozen.C1.WordZZ_covariance"
+      status: "proved"
+    - source: "Section 3.4, lines 1202-1204"
+      lean: "SpinCorrelations.exampleSite_lt"
+      module: "SpinCorrelations.Definitions"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

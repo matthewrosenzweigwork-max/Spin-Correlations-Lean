@@ -1,0 +1,86 @@
+name: Build and verify
+
+# Compiles the libraries SpinCorrelations and SpinCorrelationsComparator (and the part of Tau Ceti that
+# they use; Mathlib is downloaded in compiled form), and checks the sources, the warnings and the
+# axioms. What was built is saved, also if the time ran out: a new run continues from there, and the
+# workflow "Comparator" uses the finished build.
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build, sources, warnings and axioms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the sources
+        run: python3 scripts/check-sources.py
+
+      - uses: ./.github/actions/prepare
+
+      # An older build only saves time: Lake compiles again whatever is out of date.
+      - name: Restore the most recent build
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            lean/.lake/build
+            lean/.lake/packages/TauCeti/.lake/build
+          key: build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.sha }}-
+            build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-
+
+      - name: Build
+        timeout-minutes: 330
+        run: |
+          set -o pipefail
+          lake build SpinCorrelations SpinCorrelationsComparator 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Save the build
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            lean/.lake/build
+            lean/.lake/packages/TauCeti/.lake/build
+          key: build-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Exactly the theorems named in the configurations are open, and only in the Challenges. Besides,
+      # only harmless linter messages are accepted: unused variables (hypotheses that a proof does not
+      # need), Mathlib names that have a new name, and simplifier calls that could be shorter.
+      - name: Check the warnings
+        run: |
+          python3 - "$RUNNER_TEMP/build.log" <<'PY'
+          import json, pathlib, re, sys
+          own = re.compile(r"^(?:warning|error): (?:\./)*(?:SpinCorrelations|SpinCorrelationsComparator)[/.]")
+          hole = re.compile(r"^warning: (?:\./)*SpinCorrelationsComparator/\w+/Challenge\.lean:\d+:\d+: declaration uses .sorry.")
+          note = re.compile(r"^warning: [^ ]+ (?:Variable name .* is not explicitly referenced\.|automatically included section variable\(s\) unused in theorem)")
+          style = re.compile(r"^warning: [^ ]+ (?:`[^`]+` has been deprecated: |`simp` already closes the goal|This simp argument is unused:)")
+          lines = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
+          expected = sum(len(json.loads(p.read_text())["theorem_names"]) for p in pathlib.Path("SpinCorrelationsComparator").glob("*/comparator.json"))
+          found = sum(bool(hole.match(l)) for l in lines)
+          notes = sum(bool(own.match(l) and note.match(l)) for l in lines)
+          styles = sum(bool(own.match(l) and style.match(l)) for l in lines)
+          bad = [l for l in lines if own.match(l) and not hole.match(l) and not note.match(l) and not style.match(l)]
+          print("\n".join(bad))
+          print(f"open theorems in the Challenges: {found} of {expected}; unused variables: {notes}; style: {styles}; other warnings: {len(bad)}")
+          sys.exit(bool(bad) or found != expected)
+          PY
+
+      - name: Check the axioms
+        run: python3 scripts/check-axioms.py

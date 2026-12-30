@@ -1,0 +1,38 @@
+{
+  "challenge_module": "SpinCorrelationsComparator.LevelSpacing.Challenge",
+  "solution_module": "SpinCorrelationsComparator.LevelSpacing.Solution",
+  "theorem_names": [
+    "SpinCorrelations.Interval.first_add_len_le",
+    "SpinCorrelations.wordList_length",
+    "SpinCorrelations.free_conserved",
+    "SpinCorrelations.free_eigenvectors",
+    "SpinCorrelations.superposition_cov",
+    "SpinCorrelations.superposition_perturbation",
+    "SpinCorrelations.free_gap_le",
+    "SpinCorrelations.diagonal_pair_bound",
+    "SpinCorrelations.diagonal_lla",
+    "SpinCorrelations.signSeq_bijOn",
+    "SpinCorrelations.signSeq_first_last",
+    "SpinCorrelations.projP0_isProjection",
+    "SpinCorrelations.existsUnique_isSpectralProjection",
+    "SpinCorrelations.doublet",
+    "SpinCorrelations.wordVAt_eq",
+    "SpinCorrelations.measurable_spacings",
+    "SpinCorrelations.exists_isAdmissibleLaw",
+    "SpinCorrelations.smallSpacing_exponent",
+    "SpinCorrelations.opK_central_levels",
+    "SpinCorrelations.centralSpacing_exponent",
+    "SpinCorrelations.formProduct_two",
+    "SpinCorrelations.exponentIntegral_two",
+    "SpinCorrelations.formProduct_two_sublevel",
+    "SpinCorrelations.deltaPhi_bound",
+    "SpinCorrelations.wordProjAt_commute",
+    "SpinCorrelations.mem_neutralWordSpace",
+    "SpinCorrelations.neutralWordSpace_decomposition"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

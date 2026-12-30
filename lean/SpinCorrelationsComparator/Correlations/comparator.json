@@ -1,0 +1,36 @@
+{
+  "challenge_module": "SpinCorrelationsComparator.Correlations.Challenge",
+  "solution_module": "SpinCorrelationsComparator.Correlations.Solution",
+  "theorem_names": [
+    "SpinCorrelations.Interval.first_add_len_le",
+    "SpinCorrelations.wordList_length",
+    "SpinCorrelations.exampleSite_lt",
+    "SpinCorrelations.eight_le_log",
+    "SpinCorrelations.opJ_plus_minus",
+    "SpinCorrelations.opJ_minus_plus",
+    "SpinCorrelations.opJ_equal",
+    "SpinCorrelations.opJ_properties",
+    "SpinCorrelations.mainW_cov_decay",
+    "SpinCorrelations.mainW_cov_decay_neutral",
+    "SpinCorrelations.exists_correlation_margin",
+    "SpinCorrelations.mainW_correlation",
+    "SpinCorrelations.lam_window_iff",
+    "SpinCorrelations.mainW_correlation_small_lam",
+    "SpinCorrelations.mainW_resonant_fraction",
+    "SpinCorrelations.tendsto_rpow_mul_exp_neg_log_sq",
+    "SpinCorrelations.mainW_exceeds_stretched",
+    "SpinCorrelations.mainW_exceeds_stretched_neutral",
+    "SpinCorrelations.mainW_not_stretched_clustering",
+    "SpinCorrelations.mainW_interleaved_upper",
+    "SpinCorrelations.mainW_no_distance_bound",
+    "SpinCorrelations.example_geometry",
+    "SpinCorrelations.mainW_example_limit",
+    "SpinCorrelations.mainW_example_limit_neutral",
+    "SpinCorrelations.wordZZ_covariance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
